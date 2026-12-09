@@ -1,0 +1,876 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv skdl_yosys.sv; synth -top skdl_ctrl; stat; write_verilog -noattr net_default.v' --
+
+1. Executing Verilog-2005 frontend: skdl_yosys.sv
+Parsing SystemVerilog input from `skdl_yosys.sv' to AST representation.
+Generating RTLIL representation for module `\skdl_ctrl'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$skdl_yosys.sv:159$25 in module skdl_ctrl.
+Marked 13 switch rules as full_case in process $proc$skdl_yosys.sv:0$12 in module skdl_ctrl.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+     1/3: $0\state_q[5:0]
+     2/3: $0\fail_cnt_q[1:0]
+     3/3: $0\key_q[255:0]
+Creating decoders for process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+     1/23: $4\key_clear[0:0]
+     2/23: $12\state_d[5:0]
+     3/23: $11\state_d[5:0]
+     4/23: $10\state_d[5:0]
+     5/23: $4\fail_inc[0:0]
+     6/23: $9\state_d[5:0]
+     7/23: $3\key_clear[0:0]
+     8/23: $3\fail_inc[0:0]
+     9/23: $2\fail_inc[0:0]
+    10/23: $2\key_clear[0:0]
+    11/23: $8\state_d[5:0]
+    12/23: $7\state_d[5:0]
+    13/23: $3\key_load[0:0]
+    14/23: $6\state_d[5:0]
+    15/23: $2\key_load[0:0]
+    16/23: $5\state_d[5:0]
+    17/23: $4\state_d[5:0]
+    18/23: $3\state_d[5:0]
+    19/23: $2\state_d[5:0]
+    20/23: $1\state_d[5:0]
+    21/23: $1\fail_inc[0:0]
+    22/23: $1\key_clear[0:0]
+    23/23: $1\key_load[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\skdl_ctrl.\state_d' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\key_load' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\key_clear' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\fail_inc' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\skdl_ctrl.\state_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$268' with positive edge clock and negative level reset.
+Creating register for signal `\skdl_ctrl.\key_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$269' with positive edge clock and negative level reset.
+Creating register for signal `\skdl_ctrl.\fail_cnt_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$270' with positive edge clock and negative level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+Removing empty process `skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+Found and cleaned up 13 empty switches in `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+Removing empty process `skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+Cleaned up 16 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 1 unused cells and 83 unused wires.
+<suppressed ~2 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module skdl_ctrl...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$103.
+    dead port 2/2 on $mux $procmux$105.
+    dead port 2/2 on $mux $procmux$114.
+    dead port 2/2 on $mux $procmux$116.
+    dead port 2/2 on $mux $procmux$125.
+    dead port 2/2 on $mux $procmux$127.
+    dead port 2/2 on $mux $procmux$135.
+    dead port 2/2 on $mux $procmux$143.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 1/2 on $mux $procmux$161.
+    dead port 2/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$173.
+    dead port 2/2 on $mux $procmux$175.
+    dead port 2/2 on $mux $procmux$184.
+    dead port 2/2 on $mux $procmux$193.
+    dead port 2/2 on $mux $procmux$204.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$216.
+    dead port 2/2 on $mux $procmux$228.
+    dead port 2/2 on $mux $procmux$230.
+    dead port 2/2 on $mux $procmux$241.
+    dead port 2/2 on $mux $procmux$59.
+    dead port 1/2 on $mux $procmux$62.
+    dead port 2/2 on $mux $procmux$64.
+    dead port 2/2 on $mux $procmux$66.
+    dead port 1/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$78.
+    dead port 2/2 on $mux $procmux$80.
+    dead port 1/2 on $mux $procmux$90.
+    dead port 2/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$94.
+Removed 31 multiplexer ports.
+<suppressed ~9 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 0 unused cells and 54 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register skdl_ctrl.state_q.
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state_q' from module `\skdl_ctrl'.
+  found $adff cell for state register: $procdff$268
+  root of input selection tree: \state_d
+  found reset state: 6'000111 (from async reset)
+  found ctrl input: \threat
+  found ctrl input: $eq$skdl_yosys.sv:175$31_Y
+  found ctrl input: $eq$skdl_yosys.sv:174$28_Y
+  found ctrl input: $procmux$164_CMP
+  found ctrl input: $procmux$207_CMP
+  found ctrl input: $procmux$231_CMP
+  found ctrl input: $procmux$251_CMP
+  found state code: 6'110100
+  found state code: 6'110011
+  found ctrl input: \dbg_auth_done_i
+  found ctrl input: $eq$skdl_yosys.sv:136$19_Y
+  found ctrl input: $eq$skdl_yosys.sv:139$20_Y
+  found ctrl input: $eq$skdl_yosys.sv:141$21_Y
+  found ctrl input: $lt$skdl_yosys.sv:124$17_Y
+  found ctrl input: $logic_or$skdl_yosys.sv:126$18_Y
+  found state code: 6'101101
+  found ctrl input: \boot_done_i
+  found ctrl input: $eq$skdl_yosys.sv:118$16_Y
+  found state code: 6'101010
+  found ctrl input: \otp_ready_i
+  found ctrl input: $logic_or$skdl_yosys.sv:109$15_Y
+  found state code: 6'011110
+  found state code: 6'011001
+  found ctrl output: $eq$skdl_yosys.sv:174$28_Y
+  found ctrl output: $eq$skdl_yosys.sv:175$31_Y
+  found ctrl output: \fatal_alert_o
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$207_CMP
+  found ctrl output: $procmux$231_CMP
+  found ctrl output: $procmux$251_CMP
+  ctrl inputs: { $eq$skdl_yosys.sv:141$21_Y $eq$skdl_yosys.sv:139$20_Y $eq$skdl_yosys.sv:136$19_Y $logic_or$skdl_yosys.sv:126$18_Y $lt$skdl_yosys.sv:124$17_Y $eq$skdl_yosys.sv:118$16_Y $logic_or$skdl_yosys.sv:109$15_Y \threat \dbg_auth_done_i \boot_done_i \otp_ready_i }
+  ctrl outputs: { $procmux$251_CMP $procmux$231_CMP $procmux$207_CMP $procmux$164_CMP $eq$skdl_yosys.sv:175$31_Y $eq$skdl_yosys.sv:174$28_Y \state_d \fatal_alert_o }
+  transition:   6'110100 11'-------0--- ->   6'110100 13'0000001101001
+  transition:   6'110100 11'-------1--- ->   6'110100 13'0000001101001
+  transition:   6'101010 11'---00--0--- ->   6'110011 13'0001001100110
+  transition:   6'101010 11'---10--0--- ->   6'101101 13'0001001011010
+  transition:   6'101010 11'----1--0--- ->   6'110100 13'0001001101000
+  transition:   6'101010 11'-------1--- ->   6'110100 13'0001001101000
+  transition:   6'011110 11'-------0-0- ->   6'011110 13'0010000111100
+  transition:   6'011110 11'-----0-0-1- ->   6'110100 13'0010001101000
+  transition:   6'011110 11'-----1-0-1- ->   6'101010 13'0010001010100
+  transition:   6'011110 11'-------1--- ->   6'110100 13'0010001101000
+  transition:   6'011001 11'-------0--0 ->   6'011001 13'0100000110010
+  transition:   6'011001 11'------00--1 ->   6'011110 13'0100000111100
+  transition:   6'011001 11'------10--1 ->   6'110100 13'0100001101000
+  transition:   6'011001 11'-------1--- ->   6'110100 13'0100001101000
+  transition:   6'101101 11'-------00-- ->   6'101101 13'0000011011010
+  transition:   6'101101 11'-00----01-- ->   6'110100 13'0000011101000
+  transition:   6'101101 11'010----01-- ->   6'101101 13'0000011011010
+  transition:   6'101101 11'110----01-- ->   6'110100 13'0000011101000
+  transition:   6'101101 11'--1----01-- ->   6'110011 13'0000011100110
+  transition:   6'101101 11'-------1--- ->   6'110100 13'0000011101000
+  transition:   6'110011 11'-------0--- ->   6'110011 13'0000101100110
+  transition:   6'110011 11'-------1--- ->   6'110100 13'0000101101000
+  transition:   6'000111 11'-------0--- ->   6'011001 13'1000000110010
+  transition:   6'000111 11'-------1--- ->   6'110100 13'1000001101000
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state_q$271' from module `\skdl_ctrl'.
+  Merging pattern 11'-------0--- and 11'-------1--- from group (0 0 13'0000001101001).
+  Merging pattern 11'-------1--- and 11'-------0--- from group (0 0 13'0000001101001).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 20 unused cells and 20 unused wires.
+<suppressed ~21 debug messages>
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state_q$271' from module `\skdl_ctrl'.
+  Removing unused output signal $procmux$207_CMP.
+  Removing unused output signal $procmux$231_CMP.
+  Removing unused output signal $procmux$251_CMP.
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state_q$271' from module `\skdl_ctrl' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  110100 -> -----1-
+  101010 -> ----1--
+  011110 -> ---1---
+  011001 -> --1----
+  101101 -> -1-----
+  110011 -> 1------
+  000111 -> ------1
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state_q$271' from module `skdl_ctrl':
+-------------------------------------
+
+  Information on FSM $fsm$\state_q$271 (\state_q):
+
+  Number of input signals:   11
+  Number of output signals:  10
+  Number of state bits:       7
+
+  Input signals:
+    0: \otp_ready_i
+    1: \boot_done_i
+    2: \dbg_auth_done_i
+    3: \threat
+    4: $logic_or$skdl_yosys.sv:109$15_Y
+    5: $eq$skdl_yosys.sv:118$16_Y
+    6: $lt$skdl_yosys.sv:124$17_Y
+    7: $logic_or$skdl_yosys.sv:126$18_Y
+    8: $eq$skdl_yosys.sv:136$19_Y
+    9: $eq$skdl_yosys.sv:139$20_Y
+   10: $eq$skdl_yosys.sv:141$21_Y
+
+  Output signals:
+    0: \fatal_alert_o
+    1: \state_d [0]
+    2: \state_d [1]
+    3: \state_d [2]
+    4: \state_d [3]
+    5: \state_d [4]
+    6: \state_d [5]
+    7: $eq$skdl_yosys.sv:174$28_Y
+    8: $eq$skdl_yosys.sv:175$31_Y
+    9: $procmux$164_CMP
+
+  State encoding:
+    0:  7'-----1-
+    1:  7'----1--
+    2:  7'---1---
+    3:  7'--1----
+    4:  7'-1-----
+    5:  7'1------
+    6:  7'------1  <RESET STATE>
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 11'-----------   ->     0 10'0001101001
+      1:     1 11'----1--0---   ->     0 10'1001101000
+      2:     1 11'-------1---   ->     0 10'1001101000
+      3:     1 11'---10--0---   ->     4 10'1001011010
+      4:     1 11'---00--0---   ->     5 10'1001100110
+      5:     2 11'-----0-0-1-   ->     0 10'0001101000
+      6:     2 11'-------1---   ->     0 10'0001101000
+      7:     2 11'-----1-0-1-   ->     1 10'0001010100
+      8:     2 11'-------0-0-   ->     2 10'0000111100
+      9:     3 11'------10--1   ->     0 10'0001101000
+     10:     3 11'-------1---   ->     0 10'0001101000
+     11:     3 11'------00--1   ->     2 10'0000111100
+     12:     3 11'-------0--0   ->     3 10'0000110010
+     13:     4 11'-00----01--   ->     0 10'0011101000
+     14:     4 11'110----01--   ->     0 10'0011101000
+     15:     4 11'-------1---   ->     0 10'0011101000
+     16:     4 11'-------00--   ->     4 10'0011011010
+     17:     4 11'010----01--   ->     4 10'0011011010
+     18:     4 11'--1----01--   ->     5 10'0011100110
+     19:     5 11'-------1---   ->     0 10'0101101000
+     20:     5 11'-------0---   ->     5 10'0101100110
+     21:     6 11'-------1---   ->     0 10'0001101000
+     22:     6 11'-------0---   ->     3 10'0000110010
+
+-------------------------------------
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state_q$271' from module `\skdl_ctrl'.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+<suppressed ~25 debug messages>
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+<suppressed ~246 debug messages>
+Removed a total of 82 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$270 ($adff) from module skdl_ctrl (D = $add$skdl_yosys.sv:168$27_Y, Q = \fail_cnt_q).
+Adding EN signal on $procdff$269 ($adff) from module skdl_ctrl (D = $0\key_q[255:0], Q = \key_q).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 1 unused cells and 95 unused wires.
+<suppressed ~2 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+<suppressed ~1 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.8.16. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 16) from port B of cell skdl_ctrl.$eq$skdl_yosys.sv:86$1 ($eq).
+Removed top 1 bits (of 16) from port B of cell skdl_ctrl.$eq$skdl_yosys.sv:89$4 ($eq).
+Removed top 3 bits (of 4) from port B of cell skdl_ctrl.$auto$fsm_map.cc:77:implement_pattern_cache$496 ($eq).
+Removed top 1 bits (of 4) from port B of cell skdl_ctrl.$eq$skdl_yosys.sv:118$16 ($eq).
+Removed top 1 bits (of 4) from port B of cell skdl_ctrl.$eq$skdl_yosys.sv:136$19 ($eq).
+Removed top 1 bits (of 5) from port B of cell skdl_ctrl.$auto$fsm_map.cc:77:implement_pattern_cache$475 ($eq).
+Removed top 2 bits (of 3) from port B of cell skdl_ctrl.$auto$fsm_map.cc:77:implement_pattern_cache$459 ($eq).
+Removed top 2 bits (of 3) from port B of cell skdl_ctrl.$auto$fsm_map.cc:77:implement_pattern_cache$523 ($eq).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module skdl_ctrl:
+  creating $macc model for $add$skdl_yosys.sv:168$27 ($add).
+  creating $alu model for $macc $add$skdl_yosys.sv:168$27.
+  creating $alu model for $lt$skdl_yosys.sv:124$17 ($lt): new $alu
+  creating $alu cell for $lt$skdl_yosys.sv:124$17: $auto$alumacc.cc:485:replace_alu$538
+  creating $alu cell for $add$skdl_yosys.sv:168$27: $auto$alumacc.cc:485:replace_alu$549
+  created 2 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+<suppressed ~1 debug messages>
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.14.16. Finished OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+<suppressed ~11 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+    Consolidated identical input bits for $mux cell $ternary$skdl_yosys.sv:177$35:
+      Old ports: A=4'1001, B=4'0110, Y=\key_valid_o
+      New ports: A=2'01, B=2'10, Y=\key_valid_o [1:0]
+      New connections: \key_valid_o [3:2] = { \key_valid_o [0] \key_valid_o [1] }
+    Consolidated identical input bits for $mux cell $ternary$skdl_yosys.sv:178$36:
+      Old ports: A=4'1001, B=4'0110, Y=\dbg_en_o
+      New ports: A=2'01, B=2'10, Y=\dbg_en_o [1:0]
+      New connections: \dbg_en_o [3:2] = { \dbg_en_o [0] \dbg_en_o [1] }
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 2 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \skdl_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \skdl_ctrl.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.19.18. Finished OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~470 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+<suppressed ~155 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+<suppressed ~168 debug messages>
+Removed a total of 56 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 17 unused cells and 156 unused wires.
+<suppressed ~18 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\skdl_ctrl' to `<abc-temp-dir>/input.blif'..
+Extracted 807 gates and 1375 wires to a netlist network with 567 inputs and 526 outputs.
+
+2.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:             ORNOT cells:       37
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:               AND cells:      258
+ABC RESULTS:                OR cells:       85
+ABC RESULTS:            ANDNOT cells:      329
+ABC RESULTS:               XOR cells:        7
+ABC RESULTS:        internal signals:      282
+ABC RESULTS:           input signals:      567
+ABC RESULTS:          output signals:      526
+Removing temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\skdl_ctrl'.
+Removed a total of 0 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 0 unused cells and 1270 unused wires.
+<suppressed ~10 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== skdl_ctrl ===
+
+   Number of wires:                244
+   Number of wire bits:           1314
+   Number of public wires:          24
+   Number of public wire bits:     837
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1001
+     $_ANDNOT_                     329
+     $_AND_                        258
+     $_DFFE_PN0P_                  258
+     $_DFF_PN0_                      6
+     $_DFF_PN1_                      1
+     $_NAND_                         6
+     $_NOR_                          7
+     $_NOT_                          5
+     $_ORNOT_                       37
+     $_OR_                          85
+     $_XNOR_                         2
+     $_XOR_                          7
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module skdl_ctrl...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== skdl_ctrl ===
+
+   Number of wires:                244
+   Number of wire bits:           1314
+   Number of public wires:          24
+   Number of public wire bits:     837
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1001
+     $_ANDNOT_                     329
+     $_AND_                        258
+     $_DFFE_PN0P_                  258
+     $_DFF_PN0_                      6
+     $_DFF_PN1_                      1
+     $_NAND_                         6
+     $_NOR_                          7
+     $_NOT_                          5
+     $_ORNOT_                       37
+     $_OR_                          85
+     $_XNOR_                         2
+     $_XOR_                          7
+
+4. Executing Verilog backend.
+
+4.1. Executing BMUXMAP pass.
+
+4.2. Executing DEMUXMAP pass.
+Dumping module `\skdl_ctrl'.
+
+End of script. Logfile hash: f7f7d685f8, CPU: user 0.33s system 0.00s, MEM: 16.27 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 21% 21x opt_expr (0 sec), 19% 1x abc (0 sec), ...

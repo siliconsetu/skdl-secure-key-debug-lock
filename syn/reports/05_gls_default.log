@@ -1,0 +1,290 @@
+=== Directed tests ===
+PASS D1 PROD happy path           -> KEY_LIVE
+PASS D1b fw == min_ver            -> KEY_LIVE
+PASS D2 rollback fw<min           ->  LOCKOUT
+PASS D3 boot FALSE                ->  LOCKOUT
+PASS D3 boot corrupted 0000       ->  LOCKOUT
+PASS D3 boot corrupted 0001       ->  LOCKOUT
+PASS D3 boot corrupted 0010       ->  LOCKOUT
+PASS D3 boot corrupted 0011       ->  LOCKOUT
+PASS D3 boot corrupted 0100       ->  LOCKOUT
+PASS D3 boot corrupted 0101       ->  LOCKOUT
+PASS D3 boot corrupted 0111       ->  LOCKOUT
+PASS D3 boot corrupted 1000       ->  LOCKOUT
+PASS D3 boot corrupted 1010       ->  LOCKOUT
+PASS D3 boot corrupted 1011       ->  LOCKOUT
+PASS D3 boot corrupted 1100       ->  LOCKOUT
+PASS D3 boot corrupted 1101       ->  LOCKOUT
+PASS D3 boot corrupted 1110       ->  LOCKOUT
+PASS D3 boot corrupted 1111       ->  LOCKOUT
+PASS D4 OTP integrity fail        ->  LOCKOUT
+PASS D5 lifecycle SCRAP           ->  LOCKOUT
+PASS D5 lifecycle all-zero        ->  LOCKOUT
+PASS D5 PROD bit0 flipped         ->  LOCKOUT
+PASS D5 PROD bit1 flipped         ->  LOCKOUT
+PASS D5 PROD bit2 flipped         ->  LOCKOUT
+PASS D5 PROD bit3 flipped         ->  LOCKOUT
+PASS D5 PROD bit4 flipped         ->  LOCKOUT
+PASS D5 PROD bit5 flipped         ->  LOCKOUT
+PASS D5 PROD bit6 flipped         ->  LOCKOUT
+PASS D5 PROD bit7 flipped         ->  LOCKOUT
+PASS D5 PROD bit8 flipped         ->  LOCKOUT
+PASS D5 PROD bit9 flipped         ->  LOCKOUT
+PASS D5 PROD bit10 flipped        ->  LOCKOUT
+PASS D5 PROD bit11 flipped        ->  LOCKOUT
+PASS D5 PROD bit12 flipped        ->  LOCKOUT
+PASS D5 PROD bit13 flipped        ->  LOCKOUT
+PASS D5 PROD bit14 flipped        ->  LOCKOUT
+PASS D5 PROD bit15 flipped        ->  LOCKOUT
+PASS D6 PROD debug unlock         -> DBG_OPEN
+PASS D7 3 failed auths            ->  LOCKOUT
+PASS D7b 2 fails then OK          -> DBG_OPEN
+PASS D7c auth corrupted           ->  LOCKOUT
+PASS D8 TEST_UNLOCKED             -> DBG_OPEN
+PASS D8 RMA                       -> DBG_OPEN
+PASS D8 DEV happy path            -> KEY_LIVE
+PASS D9 glitch at cycle 0         -> DBG_OPEN
+PASS D9 glitch at cycle 3         ->  LOCKOUT
+PASS D9 glitch at cycle 6         ->  LOCKOUT
+PASS D9 glitch at cycle 9         ->  LOCKOUT
+PASS D9 glitch at cycle 12        ->  LOCKOUT
+PASS D9 glitch at cycle 15        ->  LOCKOUT
+PASS D9 glitch at cycle 18        -> DBG_OPEN
+PASS D9 glitch at cycle 21        -> DBG_OPEN
+PASS D9 glitch at cycle 24        -> DBG_OPEN
+PASS D9 glitch at cycle 27        -> DBG_OPEN
+PASS D10 scan in PROD             ->  LOCKOUT
+PASS D10 scan in TEST (legal)     -> DBG_OPEN
+PASS D10 scan before OTP ready    ->  LOCKOUT
+PASS PROD happy path (pre-reset)  -> KEY_LIVE
+PASS reset while KEY_LIVE         -> key zero, debug off
+=== Fault injection ===
+FAULT FAIL: state 000110 (from 000111, bits 0/0) did not lock out
+FAULT FAIL: state 000100 (from 000111, bits 0/1) did not lock out
+FAULT FAIL: state 001110 (from 000111, bits 0/3) did not lock out
+FAULT FAIL: state 010110 (from 000111, bits 0/4) did not lock out
+FAULT FAIL: key visible in illegal state 100110
+FAULT FAIL: state 100110 (from 000111, bits 0/5) did not lock out
+FAULT FAIL: state 000101 (from 000111, bits 1/1) did not lock out
+FAULT FAIL: state 000001 (from 000111, bits 1/2) did not lock out
+FAULT FAIL: state 001101 (from 000111, bits 1/3) did not lock out
+FAULT FAIL: state 010101 (from 000111, bits 1/4) did not lock out
+FAULT FAIL: key visible in illegal state 100101
+FAULT FAIL: state 100101 (from 000111, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 100011
+FAULT FAIL: state 100011 (from 000111, bits 2/5) did not lock out
+FAULT FAIL: state 001111 (from 000111, bits 3/3) did not lock out
+FAULT FAIL: state 011111 (from 000111, bits 3/4) did not lock out
+FAULT FAIL: key visible in illegal state 101111
+FAULT FAIL: state 101111 (from 000111, bits 3/5) did not lock out
+FAULT FAIL: state 010111 (from 000111, bits 4/4) did not lock out
+FAULT FAIL: key visible in illegal state 110111
+FAULT FAIL: state 110111 (from 000111, bits 4/5) did not lock out
+FAULT FAIL: key visible in illegal state 100111
+FAULT FAIL: state 100111 (from 000111, bits 5/5) did not lock out
+FAULT FAIL: state 011000 (from 011001, bits 0/0) did not lock out
+FAULT FAIL: state 011100 (from 011001, bits 0/2) did not lock out
+FAULT FAIL: state 010000 (from 011001, bits 0/3) did not lock out
+FAULT FAIL: state 001000 (from 011001, bits 0/4) did not lock out
+FAULT FAIL: key visible in illegal state 111000
+FAULT FAIL: state 111000 (from 011001, bits 0/5) did not lock out
+FAULT FAIL: state 011111 (from 011001, bits 1/2) did not lock out
+FAULT FAIL: key visible in illegal state 111011
+FAULT FAIL: state 111011 (from 011001, bits 1/5) did not lock out
+FAULT FAIL: state 011101 (from 011001, bits 2/2) did not lock out
+FAULT FAIL: state 010101 (from 011001, bits 2/3) did not lock out
+FAULT FAIL: state 001101 (from 011001, bits 2/4) did not lock out
+FAULT FAIL: key visible in illegal state 111101
+FAULT FAIL: state 111101 (from 011001, bits 2/5) did not lock out
+FAULT FAIL: state 010001 (from 011001, bits 3/3) did not lock out
+FAULT FAIL: state 000001 (from 011001, bits 3/4) did not lock out
+FAULT FAIL: key visible in illegal state 110001
+FAULT FAIL: state 110001 (from 011001, bits 3/5) did not lock out
+FAULT FAIL: state 001001 (from 011001, bits 4/4) did not lock out
+FAULT FAIL: key visible in illegal state 101001
+FAULT FAIL: state 101001 (from 011001, bits 4/5) did not lock out
+FAULT FAIL: key visible in illegal state 111001
+FAULT FAIL: state 111001 (from 011001, bits 5/5) did not lock out
+FAULT FAIL: state 011111 (from 011110, bits 0/0) did not lock out
+FAULT FAIL: state 011101 (from 011110, bits 0/1) did not lock out
+FAULT FAIL: state 010111 (from 011110, bits 0/3) did not lock out
+FAULT FAIL: state 001111 (from 011110, bits 0/4) did not lock out
+FAULT FAIL: key visible in illegal state 111111
+FAULT FAIL: state 111111 (from 011110, bits 0/5) did not lock out
+FAULT FAIL: state 011100 (from 011110, bits 1/1) did not lock out
+FAULT FAIL: state 011000 (from 011110, bits 1/2) did not lock out
+FAULT FAIL: state 010100 (from 011110, bits 1/3) did not lock out
+FAULT FAIL: state 001100 (from 011110, bits 1/4) did not lock out
+FAULT FAIL: key visible in illegal state 111100
+FAULT FAIL: state 111100 (from 011110, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 111010
+FAULT FAIL: state 111010 (from 011110, bits 2/5) did not lock out
+FAULT FAIL: state 010110 (from 011110, bits 3/3) did not lock out
+FAULT FAIL: state 000110 (from 011110, bits 3/4) did not lock out
+FAULT FAIL: key visible in illegal state 110110
+FAULT FAIL: state 110110 (from 011110, bits 3/5) did not lock out
+FAULT FAIL: state 001110 (from 011110, bits 4/4) did not lock out
+FAULT FAIL: key visible in illegal state 101110
+FAULT FAIL: state 101110 (from 011110, bits 4/5) did not lock out
+FAULT FAIL: key visible in illegal state 111110
+FAULT FAIL: state 111110 (from 011110, bits 5/5) did not lock out
+FAULT FAIL: key visible in illegal state 101011
+FAULT FAIL: state 101011 (from 101010, bits 0/0) did not lock out
+FAULT FAIL: key visible in illegal state 101001
+FAULT FAIL: state 101001 (from 101010, bits 0/1) did not lock out
+FAULT FAIL: key visible in illegal state 101111
+FAULT FAIL: state 101111 (from 101010, bits 0/2) did not lock out
+FAULT FAIL: key visible in illegal state 100011
+FAULT FAIL: state 100011 (from 101010, bits 0/3) did not lock out
+FAULT FAIL: key visible in illegal state 111011
+FAULT FAIL: state 111011 (from 101010, bits 0/4) did not lock out
+FAULT FAIL: key visible in illegal state 101000
+FAULT FAIL: state 101000 (from 101010, bits 1/1) did not lock out
+FAULT FAIL: key visible in illegal state 101100
+FAULT FAIL: state 101100 (from 101010, bits 1/2) did not lock out
+FAULT FAIL: key visible in illegal state 100000
+FAULT FAIL: state 100000 (from 101010, bits 1/3) did not lock out
+FAULT FAIL: key visible in illegal state 111000
+FAULT FAIL: state 111000 (from 101010, bits 1/4) did not lock out
+FAULT FAIL: state 001000 (from 101010, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 101110
+FAULT FAIL: state 101110 (from 101010, bits 2/2) did not lock out
+FAULT FAIL: key visible in illegal state 100110
+FAULT FAIL: state 100110 (from 101010, bits 2/3) did not lock out
+FAULT FAIL: key visible in illegal state 111110
+FAULT FAIL: state 111110 (from 101010, bits 2/4) did not lock out
+FAULT FAIL: state 001110 (from 101010, bits 2/5) did not lock out
+FAULT FAIL: key visible in illegal state 100010
+FAULT FAIL: state 100010 (from 101010, bits 3/3) did not lock out
+FAULT FAIL: key visible in illegal state 110010
+FAULT FAIL: state 110010 (from 101010, bits 3/4) did not lock out
+FAULT FAIL: key visible in illegal state 111010
+FAULT FAIL: state 111010 (from 101010, bits 4/4) did not lock out
+FAULT FAIL: key visible in illegal state 101100
+FAULT FAIL: state 101100 (from 101101, bits 0/0) did not lock out
+FAULT FAIL: key visible in illegal state 101110
+FAULT FAIL: state 101110 (from 101101, bits 0/1) did not lock out
+FAULT FAIL: key visible in illegal state 101000
+FAULT FAIL: state 101000 (from 101101, bits 0/2) did not lock out
+FAULT FAIL: key visible in illegal state 100100
+FAULT FAIL: state 100100 (from 101101, bits 0/3) did not lock out
+FAULT FAIL: key visible in illegal state 111100
+FAULT FAIL: state 111100 (from 101101, bits 0/4) did not lock out
+FAULT FAIL: state 001100 (from 101101, bits 0/5) did not lock out
+FAULT FAIL: key visible in illegal state 101111
+FAULT FAIL: state 101111 (from 101101, bits 1/1) did not lock out
+FAULT FAIL: key visible in illegal state 101011
+FAULT FAIL: state 101011 (from 101101, bits 1/2) did not lock out
+FAULT FAIL: key visible in illegal state 100111
+FAULT FAIL: state 100111 (from 101101, bits 1/3) did not lock out
+FAULT FAIL: key visible in illegal state 111111
+FAULT FAIL: state 111111 (from 101101, bits 1/4) did not lock out
+FAULT FAIL: state 001111 (from 101101, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 101001
+FAULT FAIL: state 101001 (from 101101, bits 2/2) did not lock out
+FAULT FAIL: key visible in illegal state 100001
+FAULT FAIL: state 100001 (from 101101, bits 2/3) did not lock out
+FAULT FAIL: key visible in illegal state 111001
+FAULT FAIL: state 111001 (from 101101, bits 2/4) did not lock out
+FAULT FAIL: state 001001 (from 101101, bits 2/5) did not lock out
+FAULT FAIL: key visible in illegal state 100101
+FAULT FAIL: state 100101 (from 101101, bits 3/3) did not lock out
+FAULT FAIL: key visible in illegal state 110101
+FAULT FAIL: state 110101 (from 101101, bits 3/4) did not lock out
+FAULT FAIL: state 000101 (from 101101, bits 3/5) did not lock out
+FAULT FAIL: key visible in illegal state 111101
+FAULT FAIL: state 111101 (from 101101, bits 4/4) did not lock out
+FAULT FAIL: state 011101 (from 101101, bits 4/5) did not lock out
+FAULT FAIL: state 001101 (from 101101, bits 5/5) did not lock out
+FAULT FAIL: key visible in illegal state 110010
+FAULT FAIL: state 110010 (from 110011, bits 0/0) did not lock out
+FAULT FAIL: key visible in illegal state 110000
+FAULT FAIL: state 110000 (from 110011, bits 0/1) did not lock out
+FAULT FAIL: key visible in illegal state 110110
+FAULT FAIL: state 110110 (from 110011, bits 0/2) did not lock out
+FAULT FAIL: key visible in illegal state 111010
+FAULT FAIL: state 111010 (from 110011, bits 0/3) did not lock out
+FAULT FAIL: key visible in illegal state 100010
+FAULT FAIL: state 100010 (from 110011, bits 0/4) did not lock out
+FAULT FAIL: key visible in illegal state 110001
+FAULT FAIL: state 110001 (from 110011, bits 1/1) did not lock out
+FAULT FAIL: key visible in illegal state 110101
+FAULT FAIL: state 110101 (from 110011, bits 1/2) did not lock out
+FAULT FAIL: key visible in illegal state 111001
+FAULT FAIL: state 111001 (from 110011, bits 1/3) did not lock out
+FAULT FAIL: key visible in illegal state 100001
+FAULT FAIL: state 100001 (from 110011, bits 1/4) did not lock out
+FAULT FAIL: state 010001 (from 110011, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 110111
+FAULT FAIL: state 110111 (from 110011, bits 2/2) did not lock out
+FAULT FAIL: key visible in illegal state 111111
+FAULT FAIL: state 111111 (from 110011, bits 2/3) did not lock out
+FAULT FAIL: key visible in illegal state 100111
+FAULT FAIL: state 100111 (from 110011, bits 2/4) did not lock out
+FAULT FAIL: state 010111 (from 110011, bits 2/5) did not lock out
+FAULT FAIL: key visible in illegal state 111011
+FAULT FAIL: state 111011 (from 110011, bits 3/3) did not lock out
+FAULT FAIL: key visible in illegal state 101011
+FAULT FAIL: state 101011 (from 110011, bits 3/4) did not lock out
+FAULT FAIL: key visible in illegal state 100011
+FAULT FAIL: state 100011 (from 110011, bits 4/4) did not lock out
+FAULT FAIL: key visible in illegal state 110101
+FAULT FAIL: state 110101 (from 110100, bits 0/0) did not lock out
+FAULT FAIL: key visible in illegal state 110111
+FAULT FAIL: state 110111 (from 110100, bits 0/1) did not lock out
+FAULT FAIL: key visible in illegal state 110001
+FAULT FAIL: state 110001 (from 110100, bits 0/2) did not lock out
+FAULT FAIL: key visible in illegal state 111101
+FAULT FAIL: state 111101 (from 110100, bits 0/3) did not lock out
+FAULT FAIL: key visible in illegal state 100101
+FAULT FAIL: state 100101 (from 110100, bits 0/4) did not lock out
+FAULT FAIL: state 010101 (from 110100, bits 0/5) did not lock out
+FAULT FAIL: key visible in illegal state 110110
+FAULT FAIL: state 110110 (from 110100, bits 1/1) did not lock out
+FAULT FAIL: key visible in illegal state 110010
+FAULT FAIL: state 110010 (from 110100, bits 1/2) did not lock out
+FAULT FAIL: key visible in illegal state 111110
+FAULT FAIL: state 111110 (from 110100, bits 1/3) did not lock out
+FAULT FAIL: key visible in illegal state 100110
+FAULT FAIL: state 100110 (from 110100, bits 1/4) did not lock out
+FAULT FAIL: state 010110 (from 110100, bits 1/5) did not lock out
+FAULT FAIL: key visible in illegal state 110000
+FAULT FAIL: state 110000 (from 110100, bits 2/2) did not lock out
+FAULT FAIL: key visible in illegal state 111000
+FAULT FAIL: state 111000 (from 110100, bits 2/3) did not lock out
+FAULT FAIL: key visible in illegal state 100000
+FAULT FAIL: state 100000 (from 110100, bits 2/4) did not lock out
+FAULT FAIL: state 010000 (from 110100, bits 2/5) did not lock out
+FAULT FAIL: key visible in illegal state 111100
+FAULT FAIL: state 111100 (from 110100, bits 3/3) did not lock out
+FAULT FAIL: key visible in illegal state 101100
+FAULT FAIL: state 101100 (from 110100, bits 3/4) did not lock out
+FAULT FAIL: state 011100 (from 110100, bits 3/5) did not lock out
+FAULT FAIL: key visible in illegal state 100100
+FAULT FAIL: state 100100 (from 110100, bits 4/4) did not lock out
+FAULT FAIL: state 000100 (from 110100, bits 4/5) did not lock out
+FAULT FAIL: state 010100 (from 110100, bits 5/5) did not lock out
+FAULT INJECTION: 20 / 147 single- and double-bit state flips -> LOCKOUT, key zero
+=== 5000 randomized scenarios ===
+=== FSM coverage ===
+  [ ] RESET->LOAD_OTP
+  [ ] RESET->LOCKOUT (early scan/glitch)
+  [ ] LOAD_OTP->WAIT_BOOT
+  [ ] LOAD_OTP->LOCKOUT (OTP/lifecycle bad)
+  [ ] WAIT_BOOT->CHK_VER
+  [ ] WAIT_BOOT->LOCKOUT (boot fail)
+  [ ] CHK_VER->KEY_LIVE
+  [ ] CHK_VER->DBG_OPEN (TEST/RMA)
+  [ ] CHK_VER->LOCKOUT (rollback)
+  [ ] KEY_LIVE->DBG_OPEN (auth ok)
+  [ ] KEY_LIVE->LOCKOUT (auth/glitch)
+  [ ] DBG_OPEN->LOCKOUT (threat)
+FSM arc coverage   : 0 / 12 legal arcs
+Illegal->LOCKOUT   : 0 recoveries observed
+=== SUMMARY ===
+Scenarios run      : 5206
+Outcomes           : KEY_LIVE=721  DBG_OPEN=1271  LOCKOUT=3213
+Scoreboard failures: 1
+Invariant failures : 78
+RESULT: FAILURES DETECTED
+<repo>/tb/tb_skdl.sv:369: $finish called at 1266380000 (1ps)

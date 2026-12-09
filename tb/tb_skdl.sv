@@ -28,7 +28,11 @@ module tb_skdl;
   mubi4_t           boot_pass, auth_ok, key_valid, dbg_en;
   logic             fatal;
 
+`ifdef GLS
+  skdl_ctrl dut (                 // gate-level netlist: parameters already folded in
+`else
   skdl_ctrl #(.KEY_W(KEY_W), .MAX_AUTH_FAILS(3)) dut (
+`endif
     .clk_i(clk), .rst_ni(rst_n),
     .otp_ready_i(otp_ready), .otp_integrity_ok_i(otp_ok), .lc_state_i(lc),
     .otp_min_ver_i(min_ver), .otp_key_i(otp_key),

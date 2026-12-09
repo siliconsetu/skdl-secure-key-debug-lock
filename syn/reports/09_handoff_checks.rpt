@@ -1,0 +1,17 @@
+cells: 1465 instances of 42 types; flops: {'sky130_fd_sc_hd__dfstp_2': 3, 'sky130_fd_sc_hd__dfrtp_1': 261}
+PASS  flop count is 264 (256 key + 6 state + 2 counter), found 264
+PASS  no latches inferred 
+PASS  every flop has an async reset or set (key cleared at power-on) 
+PASS  no dont_use cells (lpflow_*, probe*)
+PASS  no scan flops yet (DFT not inserted; key_q must stay excluded later)
+PASS  state_q kept as a 6-bit register (sparse encoding not re-encoded by synthesis)
+PASS  every input bit has a load 
+PASS  every output bit is driven 
+PASS  no multiply-driven nets 
+PASS  every port named in the SDC exists in the netlist 
+PASS  every non-clock input has an input delay 
+PASS  every output has an output delay
+PASS  no set_false_path in functional SDC (threat paths stay timed)
+PASS  no case analysis on scan_mode_i in functional SDC
+
+RESULT: ALL HANDOFF CHECKS PASSED

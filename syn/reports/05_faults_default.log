@@ -1,0 +1,9 @@
+bit 0: 0100000 -> 0100001 : NO LOCKOUT (fatal=0 key_nonzero=1 dbg_en=1001, state now 0101000)
+bit 1: 0100000 -> 0100010 : NO LOCKOUT (fatal=1 key_nonzero=1 dbg_en=1001, state now 0100010)
+bit 2: 0100000 -> 0100100 : NO LOCKOUT (fatal=0 key_nonzero=1 dbg_en=1001, state now 0100000)
+bit 3: 0100000 -> 0101000 : NO LOCKOUT (fatal=0 key_nonzero=1 dbg_en=1001, state now 0101000)
+bit 4: 0100000 -> 0110000 : NO LOCKOUT (fatal=0 key_nonzero=1 dbg_en=1001, state now 0101000)
+bit 5: 0100000 -> 0000000 : NO LOCKOUT (fatal=0 key_nonzero=0 dbg_en=1001, state now 0000000)
+bit 6: 0100000 -> 1100000 : NO LOCKOUT (fatal=0 key_nonzero=1 dbg_en=0110, state now 1100000)
+SUMMARY state_w=7  single-bit flips from KEY_LIVE: 0/7 locked out, 6 left key visible, 1 opened debug
+<repo>/syn/gls/tb_netlist_faults.sv:78: $finish called at 1120000 (1ps)

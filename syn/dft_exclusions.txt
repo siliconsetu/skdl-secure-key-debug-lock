@@ -1,0 +1,15 @@
+# skdl_ctrl: DFT scan exclusions (tool-neutral list, one pattern per line)
+#
+# These registers hold or gate the device key. They must not be stitched into
+# any scan chain. Map each line to your DFT tool's exclusion command, for
+# example: set_scan_element false <cells>   or   set_dft_exclude <cells>.
+#
+# After DFT insertion, verify on the netlist that none of these flops has a
+# scan-enable mux on its D input and none appears in the scan-chain report.
+
+key_q_reg*            # 256-bit device key register
+boot_ok_seen_q_reg*   # assertion helper, only present with SKDL_ASSERT (simulation only)
+
+# state_q and fail_cnt_q MAY be scanned: test entry is lifecycle-gated and
+# forces LOCKOUT outside TEST_UNLOCKED, which also clears key_q. If your
+# policy prefers, exclude them too and cover the logic with functional patterns.

@@ -1,0 +1,1548 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `lec.ys' --
+
+1. Executing Verilog-2005 frontend: skdl_yosys.sv
+Parsing SystemVerilog input from `skdl_yosys.sv' to AST representation.
+Generating RTLIL representation for module `\skdl_ctrl'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+
+2.2. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$skdl_yosys.sv:159$25 in module skdl_ctrl.
+Marked 13 switch rules as full_case in process $proc$skdl_yosys.sv:0$12 in module skdl_ctrl.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+     1/3: $0\state_q[5:0]
+     2/3: $0\fail_cnt_q[1:0]
+     3/3: $0\key_q[255:0]
+Creating decoders for process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+     1/23: $4\key_clear[0:0]
+     2/23: $12\state_d[5:0]
+     3/23: $11\state_d[5:0]
+     4/23: $10\state_d[5:0]
+     5/23: $4\fail_inc[0:0]
+     6/23: $9\state_d[5:0]
+     7/23: $3\key_clear[0:0]
+     8/23: $3\fail_inc[0:0]
+     9/23: $2\fail_inc[0:0]
+    10/23: $2\key_clear[0:0]
+    11/23: $8\state_d[5:0]
+    12/23: $7\state_d[5:0]
+    13/23: $3\key_load[0:0]
+    14/23: $6\state_d[5:0]
+    15/23: $2\key_load[0:0]
+    16/23: $5\state_d[5:0]
+    17/23: $4\state_d[5:0]
+    18/23: $3\state_d[5:0]
+    19/23: $2\state_d[5:0]
+    20/23: $1\state_d[5:0]
+    21/23: $1\fail_inc[0:0]
+    22/23: $1\key_clear[0:0]
+    23/23: $1\key_load[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\skdl_ctrl.\state_d' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\key_load' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\key_clear' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+No latch inferred for signal `\skdl_ctrl.\fail_inc' from process `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\skdl_ctrl.\state_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$268' with positive edge clock and negative level reset.
+Creating register for signal `\skdl_ctrl.\key_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$269' with positive edge clock and negative level reset.
+Creating register for signal `\skdl_ctrl.\fail_cnt_q' using process `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+  created $adff cell `$procdff$270' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+Removing empty process `skdl_ctrl.$proc$skdl_yosys.sv:159$25'.
+Found and cleaned up 13 empty switches in `\skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+Removing empty process `skdl_ctrl.$proc$skdl_yosys.sv:0$12'.
+Cleaned up 16 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 1 unused cells and 83 unused wires.
+<suppressed ~2 debug messages>
+Renaming module \skdl_ctrl to \gold.
+
+5. Executing Verilog-2005 frontend: sky130_cell_models.v
+Parsing Verilog input from `sky130_cell_models.v' to AST representation.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_1'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: skdl_sky130.v
+Parsing Verilog input from `skdl_sky130.v' to AST representation.
+Generating RTLIL representation for module `\skdl_ctrl'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__dfstp_2
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__nand4_1
+Used module:     \sky130_fd_sc_hd__a31oi_1
+Used module:     \sky130_fd_sc_hd__o21ai_0
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__or3b_2
+Used module:     \sky130_fd_sc_hd__nor3b_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__a21boi_0
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__a211o_1
+Used module:     \sky130_fd_sc_hd__and4_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__o41a_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__and2_0
+Used module:     \sky130_fd_sc_hd__o221ai_1
+Used module:     \sky130_fd_sc_hd__or4_1
+Used module:     \sky130_fd_sc_hd__o31ai_1
+Used module:     \sky130_fd_sc_hd__nand4b_1
+Used module:     \sky130_fd_sc_hd__nand4bb_1
+Used module:     \sky130_fd_sc_hd__nor4b_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__nor4bb_1
+Used module:     \sky130_fd_sc_hd__a2111oi_0
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__and4b_1
+Used module:     \sky130_fd_sc_hd__and2_1
+Used module:     \sky130_fd_sc_hd__a221oi_1
+Used module:     \sky130_fd_sc_hd__a31o_2
+Used module:     \sky130_fd_sc_hd__maj3_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+
+7.2. Analyzing design hierarchy..
+Top module:  \skdl_ctrl
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__dfstp_2
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__nor2b_1
+Used module:     \sky130_fd_sc_hd__nand4_1
+Used module:     \sky130_fd_sc_hd__a31oi_1
+Used module:     \sky130_fd_sc_hd__o21ai_0
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__or3b_2
+Used module:     \sky130_fd_sc_hd__nor3b_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__inv_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__a21boi_0
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__a211o_1
+Used module:     \sky130_fd_sc_hd__and4_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__o41a_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__and2_0
+Used module:     \sky130_fd_sc_hd__o221ai_1
+Used module:     \sky130_fd_sc_hd__or4_1
+Used module:     \sky130_fd_sc_hd__o31ai_1
+Used module:     \sky130_fd_sc_hd__nand4b_1
+Used module:     \sky130_fd_sc_hd__nand4bb_1
+Used module:     \sky130_fd_sc_hd__nor4b_1
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__nor4bb_1
+Used module:     \sky130_fd_sc_hd__a2111oi_0
+Used module:     \sky130_fd_sc_hd__nand3b_1
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__and4b_1
+Used module:     \sky130_fd_sc_hd__and2_1
+Used module:     \sky130_fd_sc_hd__a221oi_1
+Used module:     \sky130_fd_sc_hd__a31o_2
+Used module:     \sky130_fd_sc_hd__maj3_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+Removed 0 unused modules.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$sky130_cell_models.v:418$369 in module sky130_fd_sc_hd__dfstp_2.
+Marked 1 switch rules as full_case in process $proc$sky130_cell_models.v:398$365 in module sky130_fd_sc_hd__dfrtp_1.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \SET_B in `\sky130_fd_sc_hd__dfstp_2.$proc$sky130_cell_models.v:418$369'.
+Found async reset \RESET_B in `\sky130_fd_sc_hd__dfrtp_1.$proc$sky130_cell_models.v:398$365'.
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sky130_fd_sc_hd__dfstp_2.$proc$sky130_cell_models.v:418$369'.
+     1/1: $0\IQ[0:0]
+Creating decoders for process `\sky130_fd_sc_hd__dfrtp_1.$proc$sky130_cell_models.v:398$365'.
+     1/1: $0\IQ[0:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sky130_fd_sc_hd__dfstp_2.\IQ' using process `\sky130_fd_sc_hd__dfstp_2.$proc$sky130_cell_models.v:418$369'.
+  created $adff cell `$procdff$487' with positive edge clock and negative level reset.
+Creating register for signal `\sky130_fd_sc_hd__dfrtp_1.\IQ' using process `\sky130_fd_sc_hd__dfrtp_1.$proc$sky130_cell_models.v:398$365'.
+  created $adff cell `$procdff$488' with positive edge clock and negative level reset.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `sky130_fd_sc_hd__dfstp_2.$proc$sky130_cell_models.v:418$369'.
+Removing empty process `sky130_fd_sc_hd__dfrtp_1.$proc$sky130_cell_models.v:398$365'.
+Cleaned up 0 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skdl_ctrl.
+Optimizing module sky130_fd_sc_hd__xor2_1.
+Optimizing module sky130_fd_sc_hd__xnor2_1.
+Optimizing module sky130_fd_sc_hd__or4_1.
+Optimizing module sky130_fd_sc_hd__or3b_2.
+Optimizing module sky130_fd_sc_hd__or2_2.
+Optimizing module sky130_fd_sc_hd__o41a_1.
+Optimizing module sky130_fd_sc_hd__o31ai_1.
+Optimizing module sky130_fd_sc_hd__o221ai_1.
+Optimizing module sky130_fd_sc_hd__o21ai_0.
+Optimizing module sky130_fd_sc_hd__nor4bb_1.
+Optimizing module sky130_fd_sc_hd__nor4b_1.
+Optimizing module sky130_fd_sc_hd__nor4_1.
+Optimizing module sky130_fd_sc_hd__nor3b_1.
+Optimizing module sky130_fd_sc_hd__nor3_1.
+Optimizing module sky130_fd_sc_hd__nor2b_1.
+Optimizing module sky130_fd_sc_hd__nor2_1.
+Optimizing module sky130_fd_sc_hd__nand4bb_1.
+Optimizing module sky130_fd_sc_hd__nand4b_1.
+Optimizing module sky130_fd_sc_hd__nand4_1.
+Optimizing module sky130_fd_sc_hd__nand3b_1.
+Optimizing module sky130_fd_sc_hd__nand3_1.
+Optimizing module sky130_fd_sc_hd__nand2b_1.
+Optimizing module sky130_fd_sc_hd__nand2_1.
+Optimizing module sky130_fd_sc_hd__maj3_1.
+Optimizing module sky130_fd_sc_hd__inv_1.
+Optimizing module sky130_fd_sc_hd__dfstp_2.
+Optimizing module sky130_fd_sc_hd__dfrtp_1.
+Optimizing module sky130_fd_sc_hd__clkbuf_1.
+Optimizing module sky130_fd_sc_hd__and4b_1.
+Optimizing module sky130_fd_sc_hd__and4_1.
+Optimizing module sky130_fd_sc_hd__and3_1.
+Optimizing module sky130_fd_sc_hd__and2_1.
+Optimizing module sky130_fd_sc_hd__and2_0.
+Optimizing module sky130_fd_sc_hd__a32o_1.
+Optimizing module sky130_fd_sc_hd__a31oi_1.
+Optimizing module sky130_fd_sc_hd__a31o_2.
+Optimizing module sky130_fd_sc_hd__a221oi_1.
+Optimizing module sky130_fd_sc_hd__a21oi_1.
+Optimizing module sky130_fd_sc_hd__a21boi_0.
+Optimizing module sky130_fd_sc_hd__a211oi_1.
+Optimizing module sky130_fd_sc_hd__a211o_1.
+Optimizing module sky130_fd_sc_hd__a2111oi_0.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module sky130_fd_sc_hd__xor2_1.
+Deleting now unused module sky130_fd_sc_hd__xnor2_1.
+Deleting now unused module sky130_fd_sc_hd__or4_1.
+Deleting now unused module sky130_fd_sc_hd__or3b_2.
+Deleting now unused module sky130_fd_sc_hd__or2_2.
+Deleting now unused module sky130_fd_sc_hd__o41a_1.
+Deleting now unused module sky130_fd_sc_hd__o31ai_1.
+Deleting now unused module sky130_fd_sc_hd__o221ai_1.
+Deleting now unused module sky130_fd_sc_hd__o21ai_0.
+Deleting now unused module sky130_fd_sc_hd__nor4bb_1.
+Deleting now unused module sky130_fd_sc_hd__nor4b_1.
+Deleting now unused module sky130_fd_sc_hd__nor4_1.
+Deleting now unused module sky130_fd_sc_hd__nor3b_1.
+Deleting now unused module sky130_fd_sc_hd__nor3_1.
+Deleting now unused module sky130_fd_sc_hd__nor2b_1.
+Deleting now unused module sky130_fd_sc_hd__nor2_1.
+Deleting now unused module sky130_fd_sc_hd__nand4bb_1.
+Deleting now unused module sky130_fd_sc_hd__nand4b_1.
+Deleting now unused module sky130_fd_sc_hd__nand4_1.
+Deleting now unused module sky130_fd_sc_hd__nand3b_1.
+Deleting now unused module sky130_fd_sc_hd__nand3_1.
+Deleting now unused module sky130_fd_sc_hd__nand2b_1.
+Deleting now unused module sky130_fd_sc_hd__nand2_1.
+Deleting now unused module sky130_fd_sc_hd__maj3_1.
+Deleting now unused module sky130_fd_sc_hd__inv_1.
+Deleting now unused module sky130_fd_sc_hd__dfstp_2.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_1.
+Deleting now unused module sky130_fd_sc_hd__clkbuf_1.
+Deleting now unused module sky130_fd_sc_hd__and4b_1.
+Deleting now unused module sky130_fd_sc_hd__and4_1.
+Deleting now unused module sky130_fd_sc_hd__and3_1.
+Deleting now unused module sky130_fd_sc_hd__and2_1.
+Deleting now unused module sky130_fd_sc_hd__and2_0.
+Deleting now unused module sky130_fd_sc_hd__a32o_1.
+Deleting now unused module sky130_fd_sc_hd__a31oi_1.
+Deleting now unused module sky130_fd_sc_hd__a31o_2.
+Deleting now unused module sky130_fd_sc_hd__a221oi_1.
+Deleting now unused module sky130_fd_sc_hd__a21oi_1.
+Deleting now unused module sky130_fd_sc_hd__a21boi_0.
+Deleting now unused module sky130_fd_sc_hd__a211oi_1.
+Deleting now unused module sky130_fd_sc_hd__a211o_1.
+Deleting now unused module sky130_fd_sc_hd__a2111oi_0.
+<suppressed ~1465 debug messages>
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \skdl_ctrl..
+Removed 792 unused cells and 7493 unused wires.
+<suppressed ~1057 debug messages>
+Renaming module \skdl_ctrl to \gate.
+
+11. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: boot_done_i_gold (\boot_done_i_gold), boot_done_i_gate (\boot_done_i_gate) -> boot_done_i
+Presumably equivalent wires: boot_pass_i_gold (\boot_pass_i_gold), boot_pass_i_gate (\boot_pass_i_gate) -> boot_pass_i
+Presumably equivalent wires: clk_i_gold (\clk_i_gold), clk_i_gate (\clk_i_gate) -> clk_i
+Presumably equivalent wires: dbg_auth_done_i_gold (\dbg_auth_done_i_gold), dbg_auth_done_i_gate (\dbg_auth_done_i_gate) -> dbg_auth_done_i
+Presumably equivalent wires: dbg_auth_ok_i_gold (\dbg_auth_ok_i_gold), dbg_auth_ok_i_gate (\dbg_auth_ok_i_gate) -> dbg_auth_ok_i
+Presumably equivalent wires: dbg_en_o_gold (\dbg_en_o_gold), dbg_en_o_gate ({ \_1061_.A_gate \_1061_.Y_gate \_1061_.Y_gate \_1061_.A_gate }) -> dbg_en_o
+Presumably equivalent wires: dbg_live_gold (\dbg_live_gold), dbg_live_gate (\_1061_.Y_gate) -> dbg_live
+Presumably equivalent wires: fail_cnt_q_gold (\fail_cnt_q_gold), fail_cnt_q_gate ({ \_2398_.IQ_gate \_2397_.IQ_gate }) -> fail_cnt_q
+Presumably equivalent wires: fatal_alert_o_gold (\fatal_alert_o_gold), fatal_alert_o_gate (\fatal_alert_o_gate) -> fatal_alert_o
+Presumably equivalent wires: fw_ver_i_gold (\fw_ver_i_gold), fw_ver_i_gate (\fw_ver_i_gate) -> fw_ver_i
+Presumably equivalent wires: glitch_alert_i_gold (\glitch_alert_i_gold), glitch_alert_i_gate (\glitch_alert_i_gate) -> glitch_alert_i
+Presumably equivalent wires: key_live_gold (\key_live_gold), key_live_gate (\_1059_.Y_gate) -> key_live
+Presumably equivalent wires: key_o_gold (\key_o_gold), key_o_gate ({ \_1569_.Y_gate \_1567_.Y_gate \_1565_.X_gate \_1564_.Y_gate \_1562_.Y_gate \_1560_.Y_gate \_1558_.Y_gate \_1556_.Y_gate \_1554_.Y_gate \_1552_.Y_gate \_1550_.X_gate \_1549_.Y_gate \_1547_.Y_gate \_1545_.Y_gate \_1543_.X_gate \_1542_.X_gate \_1541_.Y_gate \_1539_.Y_gate \_1537_.X_gate \_1536_.X_gate \_1535_.Y_gate \_1533_.Y_gate \_1530_.X_gate \_1529_.Y_gate \_1527_.Y_gate \_1525_.Y_gate \_1523_.Y_gate \_1521_.Y_gate \_1519_.Y_gate \_1517_.Y_gate \_1515_.Y_gate \_1513_.Y_gate \_1511_.Y_gate \_1508_.Y_gate \_1506_.Y_gate \_1504_.Y_gate \_1502_.Y_gate \_1500_.Y_gate \_1498_.Y_gate \_1496_.Y_gate \_1494_.Y_gate \_1492_.Y_gate \_1490_.X_gate \_1489_.Y_gate \_1486_.Y_gate \_1484_.Y_gate \_1482_.Y_gate \_1480_.Y_gate \_1478_.Y_gate \_1476_.Y_gate \_1474_.Y_gate \_1472_.Y_gate \_1470_.Y_gate \_1468_.Y_gate \_1465_.Y_gate \_1463_.Y_gate \_1461_.Y_gate \_1459_.Y_gate \_1457_.Y_gate \_1455_.Y_gate \_1453_.Y_gate \_1451_.Y_gate \_1449_.X_gate \_1448_.Y_gate \_1446_.Y_gate \_1443_.Y_gate \_1441_.X_gate \_1439_.Y_gate \_1437_.X_gate \_1436_.Y_gate \_1434_.Y_gate \_1432_.Y_gate \_1430_.Y_gate \_1428_.Y_gate \_1426_.Y_gate \_1424_.Y_gate \_1422_.X_gate \_1420_.X_gate \_1419_.Y_gate \_1416_.Y_gate \_1414_.Y_gate \_1412_.Y_gate \_1410_.Y_gate \_1408_.Y_gate \_1406_.Y_gate \_1404_.Y_gate \_1402_.Y_gate \_1400_.Y_gate \_1398_.X_gate \_1397_.Y_gate \_1394_.Y_gate \_1392_.Y_gate \_1390_.Y_gate \_1388_.Y_gate \_1386_.Y_gate \_1384_.X_gate \_1383_.Y_gate \_1381_.Y_gate \_1379_.Y_gate \_1377_.Y_gate \_1375_.Y_gate \_1372_.Y_gate \_1370_.Y_gate \_1368_.X_gate \_1367_.Y_gate \_1365_.Y_gate \_1363_.Y_gate \_1361_.Y_gate \_1359_.Y_gate \_1357_.Y_gate \_1355_.X_gate \_1354_.Y_gate \_1352_.Y_gate \_1349_.Y_gate \_1347_.Y_gate \_1345_.Y_gate \_1343_.Y_gate \_1341_.Y_gate \_1339_.Y_gate \_1337_.Y_gate \_1335_.Y_gate \_1333_.Y_gate \_1331_.Y_gate \_1328_.Y_gate \_1326_.Y_gate \_1324_.Y_gate \_1322_.Y_gate \_1320_.Y_gate \_1318_.Y_gate \_1316_.Y_gate \_1314_.X_gate \_1313_.Y_gate \_1311_.Y_gate \_1309_.Y_gate \_1306_.Y_gate \_1304_.Y_gate \_1302_.Y_gate \_1300_.Y_gate \_1298_.Y_gate \_1296_.Y_gate \_1294_.Y_gate \_1292_.Y_gate \_1290_.Y_gate \_1288_.X_gate \_1287_.Y_gate \_1284_.Y_gate \_1282_.Y_gate \_1280_.Y_gate \_1278_.Y_gate \_1276_.Y_gate \_1274_.X_gate \_1272_.Y_gate \_1270_.Y_gate \_1268_.Y_gate \_1266_.Y_gate \_1264_.Y_gate \_1261_.Y_gate \_1259_.Y_gate \_1257_.Y_gate \_1255_.Y_gate \_1253_.Y_gate \_1251_.Y_gate \_1249_.Y_gate \_1247_.Y_gate \_1245_.Y_gate \_1243_.Y_gate \_1240_.X_gate \_1239_.Y_gate \_1237_.X_gate \_1235_.Y_gate \_1233_.Y_gate \_1231_.Y_gate \_1229_.Y_gate \_1227_.Y_gate \_1225_.Y_gate \_1223_.Y_gate \_1221_.Y_gate \_1219_.Y_gate \_1216_.Y_gate \_1214_.Y_gate \_1212_.Y_gate \_1210_.Y_gate \_1208_.Y_gate \_1206_.Y_gate \_1204_.Y_gate \_1202_.Y_gate \_1200_.Y_gate \_1198_.X_gate \_1197_.Y_gate \_1194_.Y_gate \_1192_.Y_gate \_1190_.Y_gate \_1188_.Y_gate \_1186_.Y_gate \_1184_.Y_gate \_1182_.Y_gate \_1180_.Y_gate \_1178_.Y_gate \_1176_.Y_gate \_1173_.Y_gate \_1171_.Y_gate \_1169_.Y_gate \_1167_.Y_gate \_1165_.Y_gate \_1163_.Y_gate \_1161_.Y_gate \_1159_.X_gate \_1158_.Y_gate \_1156_.Y_gate \_1154_.Y_gate \_1150_.Y_gate \_1148_.Y_gate \_1146_.Y_gate \_1144_.Y_gate \_1142_.X_gate \_1141_.Y_gate \_1139_.Y_gate \_1137_.Y_gate \_1135_.X_gate \_1134_.Y_gate \_1132_.Y_gate \_1130_.Y_gate \_1127_.Y_gate \_1125_.Y_gate \_1123_.Y_gate \_1121_.X_gate \_1120_.Y_gate \_1118_.Y_gate \_1116_.Y_gate \_1114_.Y_gate \_1112_.Y_gate \_1110_.Y_gate \_1108_.Y_gate \_1105_.Y_gate \_1103_.Y_gate \_1101_.Y_gate \_1099_.Y_gate \_1097_.Y_gate \_1095_.Y_gate \_1093_.X_gate \_1092_.Y_gate \_1090_.Y_gate \_1088_.Y_gate \_1086_.Y_gate \_1083_.X_gate \_1082_.Y_gate \_1080_.Y_gate \_1078_.Y_gate \_1076_.Y_gate \_1074_.Y_gate \_1072_.Y_gate \_1070_.Y_gate \_1068_.X_gate \_1066_.X_gate \_1065_.Y_gate \_1063_.X_gate }) -> key_o
+Presumably equivalent wires: key_q_gold (\key_q_gold), key_q_gate ({ \_2396_.IQ_gate \_2395_.IQ_gate \_2394_.IQ_gate \_2393_.IQ_gate \_2392_.IQ_gate \_2391_.IQ_gate \_2390_.IQ_gate \_2389_.IQ_gate \_2388_.IQ_gate \_2387_.IQ_gate \_2386_.IQ_gate \_2385_.IQ_gate \_2384_.IQ_gate \_2383_.IQ_gate \_2382_.IQ_gate \_2381_.IQ_gate \_2380_.IQ_gate \_2379_.IQ_gate \_2378_.IQ_gate \_2377_.IQ_gate \_2376_.IQ_gate \_2375_.IQ_gate \_2374_.IQ_gate \_2373_.IQ_gate \_2372_.IQ_gate \_2371_.IQ_gate \_2370_.IQ_gate \_2369_.IQ_gate \_2368_.IQ_gate \_2367_.IQ_gate \_2366_.IQ_gate \_2365_.IQ_gate \_2364_.IQ_gate \_2363_.IQ_gate \_2362_.IQ_gate \_2361_.IQ_gate \_2360_.IQ_gate \_2359_.IQ_gate \_2358_.IQ_gate \_2357_.IQ_gate \_2356_.IQ_gate \_2355_.IQ_gate \_2354_.IQ_gate \_2353_.IQ_gate \_2352_.IQ_gate \_2351_.IQ_gate \_2350_.IQ_gate \_2349_.IQ_gate \_2348_.IQ_gate \_2347_.IQ_gate \_2346_.IQ_gate \_2345_.IQ_gate \_2344_.IQ_gate \_2343_.IQ_gate \_2342_.IQ_gate \_2341_.IQ_gate \_2340_.IQ_gate \_2339_.IQ_gate \_2338_.IQ_gate \_2337_.IQ_gate \_2336_.IQ_gate \_2335_.IQ_gate \_2334_.IQ_gate \_2333_.IQ_gate \_2332_.IQ_gate \_2331_.IQ_gate \_2330_.IQ_gate \_2329_.IQ_gate \_2328_.IQ_gate \_2327_.IQ_gate \_2326_.IQ_gate \_2325_.IQ_gate \_2324_.IQ_gate \_2323_.IQ_gate \_2322_.IQ_gate \_2321_.IQ_gate \_2320_.IQ_gate \_2319_.IQ_gate \_2318_.IQ_gate \_2317_.IQ_gate \_2316_.IQ_gate \_2315_.IQ_gate \_2314_.IQ_gate \_2313_.IQ_gate \_2312_.IQ_gate \_2311_.IQ_gate \_2310_.IQ_gate \_2309_.IQ_gate \_2308_.IQ_gate \_2307_.IQ_gate \_2306_.IQ_gate \_2305_.IQ_gate \_2304_.IQ_gate \_2303_.IQ_gate \_2302_.IQ_gate \_2301_.IQ_gate \_2300_.IQ_gate \_2299_.IQ_gate \_2298_.IQ_gate \_2297_.IQ_gate \_2296_.IQ_gate \_2295_.IQ_gate \_2294_.IQ_gate \_2293_.IQ_gate \_2292_.IQ_gate \_2291_.IQ_gate \_2290_.IQ_gate \_2289_.IQ_gate \_2288_.IQ_gate \_2287_.IQ_gate \_2286_.IQ_gate \_2285_.IQ_gate \_2284_.IQ_gate \_2283_.IQ_gate \_2282_.IQ_gate \_2281_.IQ_gate \_2280_.IQ_gate \_2279_.IQ_gate \_2278_.IQ_gate \_2277_.IQ_gate \_2276_.IQ_gate \_2275_.IQ_gate \_2274_.IQ_gate \_2273_.IQ_gate \_2272_.IQ_gate \_2271_.IQ_gate \_2270_.IQ_gate \_2269_.IQ_gate \_2268_.IQ_gate \_2267_.IQ_gate \_2266_.IQ_gate \_2265_.IQ_gate \_2264_.IQ_gate \_2263_.IQ_gate \_2262_.IQ_gate \_2261_.IQ_gate \_2260_.IQ_gate \_2259_.IQ_gate \_2258_.IQ_gate \_2257_.IQ_gate \_2256_.IQ_gate \_2255_.IQ_gate \_2254_.IQ_gate \_2253_.IQ_gate \_2252_.IQ_gate \_2251_.IQ_gate \_2250_.IQ_gate \_2249_.IQ_gate \_2248_.IQ_gate \_2247_.IQ_gate \_2246_.IQ_gate \_2245_.IQ_gate \_2244_.IQ_gate \_2243_.IQ_gate \_2242_.IQ_gate \_2241_.IQ_gate \_2240_.IQ_gate \_2239_.IQ_gate \_2238_.IQ_gate \_2237_.IQ_gate \_2236_.IQ_gate \_2235_.IQ_gate \_2234_.IQ_gate \_2233_.IQ_gate \_2232_.IQ_gate \_2231_.IQ_gate \_2230_.IQ_gate \_2229_.IQ_gate \_2228_.IQ_gate \_2227_.IQ_gate \_2226_.IQ_gate \_2225_.IQ_gate \_2224_.IQ_gate \_2223_.IQ_gate \_2222_.IQ_gate \_2221_.IQ_gate \_2220_.IQ_gate \_2219_.IQ_gate \_2218_.IQ_gate \_2217_.IQ_gate \_2216_.IQ_gate \_2215_.IQ_gate \_2214_.IQ_gate \_2213_.IQ_gate \_2212_.IQ_gate \_2211_.IQ_gate \_2210_.IQ_gate \_2209_.IQ_gate \_2208_.IQ_gate \_2207_.IQ_gate \_2206_.IQ_gate \_2205_.IQ_gate \_2204_.IQ_gate \_2203_.IQ_gate \_2202_.IQ_gate \_2201_.IQ_gate \_2200_.IQ_gate \_2199_.IQ_gate \_2198_.IQ_gate \_2197_.IQ_gate \_2196_.IQ_gate \_2195_.IQ_gate \_2194_.IQ_gate \_2193_.IQ_gate \_2192_.IQ_gate \_2191_.IQ_gate \_2190_.IQ_gate \_2189_.IQ_gate \_2188_.IQ_gate \_2187_.IQ_gate \_2186_.IQ_gate \_2185_.IQ_gate \_2184_.IQ_gate \_2183_.IQ_gate \_2182_.IQ_gate \_2181_.IQ_gate \_2180_.IQ_gate \_2179_.IQ_gate \_2178_.IQ_gate \_2177_.IQ_gate \_2176_.IQ_gate \_2175_.IQ_gate \_2174_.IQ_gate \_2173_.IQ_gate \_2172_.IQ_gate \_2171_.IQ_gate \_2170_.IQ_gate \_2169_.IQ_gate \_2168_.IQ_gate \_2167_.IQ_gate \_2166_.IQ_gate \_2165_.IQ_gate \_2164_.IQ_gate \_2163_.IQ_gate \_2162_.IQ_gate \_2161_.IQ_gate \_2160_.IQ_gate \_2159_.IQ_gate \_2158_.IQ_gate \_2157_.IQ_gate \_2156_.IQ_gate \_2155_.IQ_gate \_2154_.IQ_gate \_2153_.IQ_gate \_2152_.IQ_gate \_2151_.IQ_gate \_2150_.IQ_gate \_2149_.IQ_gate \_2148_.IQ_gate \_2147_.IQ_gate \_2146_.IQ_gate \_2145_.IQ_gate \_2144_.IQ_gate \_2143_.IQ_gate \_2142_.IQ_gate \_2141_.IQ_gate }) -> key_q
+Presumably equivalent wires: key_valid_o_gold (\key_valid_o_gold), key_valid_o_gate ({ \_1059_.A_gate \_1059_.Y_gate \_1059_.Y_gate \_1059_.A_gate }) -> key_valid_o
+Presumably equivalent wires: lc_state_i_gold (\lc_state_i_gold), lc_state_i_gate (\lc_state_i_gate) -> lc_state_i
+Presumably equivalent wires: otp_integrity_ok_i_gold (\otp_integrity_ok_i_gold), otp_integrity_ok_i_gate (\otp_integrity_ok_i_gate) -> otp_integrity_ok_i
+Presumably equivalent wires: otp_key_i_gold (\otp_key_i_gold), otp_key_i_gate (\otp_key_i_gate) -> otp_key_i
+Presumably equivalent wires: otp_min_ver_i_gold (\otp_min_ver_i_gold), otp_min_ver_i_gate (\otp_min_ver_i_gate) -> otp_min_ver_i
+Presumably equivalent wires: otp_ready_i_gold (\otp_ready_i_gold), otp_ready_i_gate (\otp_ready_i_gate) -> otp_ready_i
+Presumably equivalent wires: rst_ni_gold (\rst_ni_gold), rst_ni_gate (\rst_ni_gate) -> rst_ni
+Presumably equivalent wires: scan_mode_i_gold (\scan_mode_i_gold), scan_mode_i_gate (\scan_mode_i_gate) -> scan_mode_i
+Presumably equivalent wires: state_d_gold (\state_d_gold), state_d_gate ({ \_2140_.D_gate \_2139_.D_gate \_2138_.D_gate \_2137_.D_gate \_2136_.D_gate \_2135_.D_gate }) -> state_d
+Presumably equivalent wires: state_q_gold (\state_q_gold), state_q_gate ({ \_2140_.IQ_gate \_2139_.IQ_gate \_2138_.IQ_gate \_2137_.IQ_gate \_2136_.IQ_gate \_2135_.IQ_gate }) -> state_q
+Changing input A of cell $flatten\_1059_.$not$sky130_cell_models.v:431$372_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1061_.$not$sky130_cell_models.v:431$372_gate ($not): \_1061_.A_gate -> \dbg_en_o [3]
+Changing input A of cell $flatten\_1065_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1070_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1072_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1074_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1076_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1078_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1080_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1082_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1086_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1088_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1090_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1092_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1095_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1097_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1099_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1101_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1103_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1105_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1108_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1110_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1112_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1114_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1116_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1118_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1120_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1123_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1125_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1127_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1130_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1132_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1134_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1137_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1139_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1141_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1144_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1146_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1148_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1150_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1154_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1156_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1158_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1161_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1163_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1165_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1167_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1169_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1171_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1173_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1176_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1178_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1180_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1182_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1184_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1186_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1188_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1190_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1192_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1194_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1197_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1200_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1202_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1204_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1206_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1208_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1210_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1212_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1214_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1216_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1219_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1221_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1223_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1225_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1227_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1229_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1231_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1233_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1235_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1239_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1243_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1245_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1247_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1249_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1251_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1253_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1255_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1257_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1259_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1261_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1264_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1266_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1268_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1270_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1272_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1276_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1278_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1280_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1282_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1284_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1287_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1290_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1292_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1294_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1296_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1298_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1300_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1302_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1304_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1306_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1309_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1311_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1313_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1316_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1318_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1320_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1322_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1324_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1326_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1328_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1331_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1333_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1335_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1337_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1339_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1341_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1343_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1345_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1347_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1349_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1352_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1354_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1357_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1359_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1361_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1363_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1365_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1367_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1370_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1372_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1375_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1377_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1379_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1381_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1383_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1386_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1388_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1390_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1392_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1394_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1397_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1400_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1402_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1404_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1406_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1408_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1410_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1412_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1414_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1416_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1419_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1424_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1426_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1428_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1430_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1432_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1434_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1436_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1439_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1443_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1446_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1448_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1451_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1453_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1455_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1457_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1459_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1461_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1463_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1465_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1468_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1470_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1472_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1474_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1476_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1478_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1480_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1482_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1484_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1486_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1489_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1492_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1494_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1496_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1498_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1500_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1502_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1504_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1506_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1508_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1511_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1513_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1515_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1517_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1519_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1521_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1523_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1525_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1527_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1529_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1533_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1535_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1539_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1541_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1545_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1547_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1549_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1552_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1554_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1556_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1558_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1560_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1562_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1564_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1567_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $flatten\_1569_.$not$sky130_cell_models.v:618$411_gate ($not): \_1059_.A_gate -> \key_valid_o [3]
+Changing input A of cell $eq$skdl_yosys.sv:141$21_gold ($eq): \fail_cnt_q_gold -> \fail_cnt_q
+Changing input A of cell $eq$skdl_yosys.sv:155$22_gold ($eq): \state_d_gold -> \state_d
+Changing input A of cell $eq$skdl_yosys.sv:155$23_gold ($eq): \state_d_gold -> \state_d
+Changing input A of cell $eq$skdl_yosys.sv:174$28_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $eq$skdl_yosys.sv:175$31_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $eq$skdl_yosys.sv:179$37_gold ($eq): \state_q_gold -> \state_q
+Changing input D of cell $procdff$268_gold ($adff): \state_d_gold -> \state_d
+Changing input A of cell $procmux$106_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$117_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$128_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$136_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$144_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$149_gold ($mux): \state_q_gold -> \state_q
+Changing input A of cell $procmux$152_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$164_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$176_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$185_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$194_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$207_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$214_gold ($mux): \state_q_gold -> \state_q
+Changing input A of cell $procmux$217_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$231_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$239_gold ($mux): \state_q_gold -> \state_q
+Changing input A of cell $procmux$242_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$246_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$247_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$248_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$249_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$250_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$251_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$256_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$261_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$267_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$38_gold ($mux): \fail_cnt_q_gold -> \fail_cnt_q
+Changing input A of cell $procmux$40_gold ($mux): \key_q_gold -> \key_q
+Changing input A of cell $procmux$57_gold ($mux): \state_q_gold -> \state_q
+Changing input A of cell $procmux$67_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$81_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input A of cell $procmux$95_CMP0_gold ($eq): \state_q_gold -> \state_q
+Changing input B of cell $ternary$skdl_yosys.sv:176$34_gold ($mux): \key_q_gold -> \key_q
+Changing input S of cell $ternary$skdl_yosys.sv:176$34_gold ($mux): \key_live_gold -> \key_live
+Changing input S of cell $ternary$skdl_yosys.sv:177$35_gold ($mux): \key_live_gold -> \key_live
+Changing input S of cell $ternary$skdl_yosys.sv:178$36_gold ($mux): \dbg_live_gold -> \dbg_live
+Changing input A of cell $add$skdl_yosys.sv:168$27_gold ($add): \fail_cnt_q_gold -> \fail_cnt_q
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+12.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+13. Executing ASYNC2SYNC pass.
+Replacing equiv.$flatten\_2135_.$procdff$487_gate ($adff): ARST=\rst_ni_gate, D=\_2135_.D_gate, Q=\_2135_.IQ_gate
+Replacing equiv.$flatten\_2136_.$procdff$487_gate ($adff): ARST=\rst_ni_gate, D=\_2136_.D_gate, Q=\_2136_.IQ_gate
+Replacing equiv.$flatten\_2137_.$procdff$487_gate ($adff): ARST=\rst_ni_gate, D=\_2137_.D_gate, Q=\_2137_.IQ_gate
+Replacing equiv.$flatten\_2138_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2138_.D_gate, Q=\_2138_.IQ_gate
+Replacing equiv.$flatten\_2139_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2139_.D_gate, Q=\_2139_.IQ_gate
+Replacing equiv.$flatten\_2140_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2140_.D_gate, Q=\_2140_.IQ_gate
+Replacing equiv.$flatten\_2141_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2141_.D_gate, Q=\_2141_.IQ_gate
+Replacing equiv.$flatten\_2142_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2142_.D_gate, Q=\_2142_.IQ_gate
+Replacing equiv.$flatten\_2143_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2143_.D_gate, Q=\_2143_.IQ_gate
+Replacing equiv.$flatten\_2144_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2144_.D_gate, Q=\_2144_.IQ_gate
+Replacing equiv.$flatten\_2145_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2145_.D_gate, Q=\_2145_.IQ_gate
+Replacing equiv.$flatten\_2146_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2146_.D_gate, Q=\_2146_.IQ_gate
+Replacing equiv.$flatten\_2147_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2147_.D_gate, Q=\_2147_.IQ_gate
+Replacing equiv.$flatten\_2148_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2148_.D_gate, Q=\_2148_.IQ_gate
+Replacing equiv.$flatten\_2149_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2149_.D_gate, Q=\_2149_.IQ_gate
+Replacing equiv.$flatten\_2150_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2150_.D_gate, Q=\_2150_.IQ_gate
+Replacing equiv.$flatten\_2151_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2151_.D_gate, Q=\_2151_.IQ_gate
+Replacing equiv.$flatten\_2152_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2152_.D_gate, Q=\_2152_.IQ_gate
+Replacing equiv.$flatten\_2153_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2153_.D_gate, Q=\_2153_.IQ_gate
+Replacing equiv.$flatten\_2154_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2154_.D_gate, Q=\_2154_.IQ_gate
+Replacing equiv.$flatten\_2155_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2155_.D_gate, Q=\_2155_.IQ_gate
+Replacing equiv.$flatten\_2156_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2156_.D_gate, Q=\_2156_.IQ_gate
+Replacing equiv.$flatten\_2157_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2157_.D_gate, Q=\_2157_.IQ_gate
+Replacing equiv.$flatten\_2158_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2158_.D_gate, Q=\_2158_.IQ_gate
+Replacing equiv.$flatten\_2159_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2159_.D_gate, Q=\_2159_.IQ_gate
+Replacing equiv.$flatten\_2160_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2160_.D_gate, Q=\_2160_.IQ_gate
+Replacing equiv.$flatten\_2161_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2161_.D_gate, Q=\_2161_.IQ_gate
+Replacing equiv.$flatten\_2162_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2162_.D_gate, Q=\_2162_.IQ_gate
+Replacing equiv.$flatten\_2163_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2163_.D_gate, Q=\_2163_.IQ_gate
+Replacing equiv.$flatten\_2164_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2164_.D_gate, Q=\_2164_.IQ_gate
+Replacing equiv.$flatten\_2165_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2165_.D_gate, Q=\_2165_.IQ_gate
+Replacing equiv.$flatten\_2166_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2166_.D_gate, Q=\_2166_.IQ_gate
+Replacing equiv.$flatten\_2167_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2167_.D_gate, Q=\_2167_.IQ_gate
+Replacing equiv.$flatten\_2168_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2168_.D_gate, Q=\_2168_.IQ_gate
+Replacing equiv.$flatten\_2169_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2169_.D_gate, Q=\_2169_.IQ_gate
+Replacing equiv.$flatten\_2170_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2170_.D_gate, Q=\_2170_.IQ_gate
+Replacing equiv.$flatten\_2171_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2171_.D_gate, Q=\_2171_.IQ_gate
+Replacing equiv.$flatten\_2172_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2172_.D_gate, Q=\_2172_.IQ_gate
+Replacing equiv.$flatten\_2173_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2173_.D_gate, Q=\_2173_.IQ_gate
+Replacing equiv.$flatten\_2174_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2174_.D_gate, Q=\_2174_.IQ_gate
+Replacing equiv.$flatten\_2175_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2175_.D_gate, Q=\_2175_.IQ_gate
+Replacing equiv.$flatten\_2176_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2176_.D_gate, Q=\_2176_.IQ_gate
+Replacing equiv.$flatten\_2177_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2177_.D_gate, Q=\_2177_.IQ_gate
+Replacing equiv.$flatten\_2178_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2178_.D_gate, Q=\_2178_.IQ_gate
+Replacing equiv.$flatten\_2179_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2179_.D_gate, Q=\_2179_.IQ_gate
+Replacing equiv.$flatten\_2180_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2180_.D_gate, Q=\_2180_.IQ_gate
+Replacing equiv.$flatten\_2181_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2181_.D_gate, Q=\_2181_.IQ_gate
+Replacing equiv.$flatten\_2182_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2182_.D_gate, Q=\_2182_.IQ_gate
+Replacing equiv.$flatten\_2183_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2183_.D_gate, Q=\_2183_.IQ_gate
+Replacing equiv.$flatten\_2184_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2184_.D_gate, Q=\_2184_.IQ_gate
+Replacing equiv.$flatten\_2185_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2185_.D_gate, Q=\_2185_.IQ_gate
+Replacing equiv.$flatten\_2186_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2186_.D_gate, Q=\_2186_.IQ_gate
+Replacing equiv.$flatten\_2187_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2187_.D_gate, Q=\_2187_.IQ_gate
+Replacing equiv.$flatten\_2188_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2188_.D_gate, Q=\_2188_.IQ_gate
+Replacing equiv.$flatten\_2189_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2189_.D_gate, Q=\_2189_.IQ_gate
+Replacing equiv.$flatten\_2190_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2190_.D_gate, Q=\_2190_.IQ_gate
+Replacing equiv.$flatten\_2191_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2191_.D_gate, Q=\_2191_.IQ_gate
+Replacing equiv.$flatten\_2192_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2192_.D_gate, Q=\_2192_.IQ_gate
+Replacing equiv.$flatten\_2193_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2193_.D_gate, Q=\_2193_.IQ_gate
+Replacing equiv.$flatten\_2194_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2194_.D_gate, Q=\_2194_.IQ_gate
+Replacing equiv.$flatten\_2195_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2195_.D_gate, Q=\_2195_.IQ_gate
+Replacing equiv.$flatten\_2196_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2196_.D_gate, Q=\_2196_.IQ_gate
+Replacing equiv.$flatten\_2197_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2197_.D_gate, Q=\_2197_.IQ_gate
+Replacing equiv.$flatten\_2198_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2198_.D_gate, Q=\_2198_.IQ_gate
+Replacing equiv.$flatten\_2199_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2199_.D_gate, Q=\_2199_.IQ_gate
+Replacing equiv.$flatten\_2200_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2200_.D_gate, Q=\_2200_.IQ_gate
+Replacing equiv.$flatten\_2201_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2201_.D_gate, Q=\_2201_.IQ_gate
+Replacing equiv.$flatten\_2202_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2202_.D_gate, Q=\_2202_.IQ_gate
+Replacing equiv.$flatten\_2203_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2203_.D_gate, Q=\_2203_.IQ_gate
+Replacing equiv.$flatten\_2204_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2204_.D_gate, Q=\_2204_.IQ_gate
+Replacing equiv.$flatten\_2205_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2205_.D_gate, Q=\_2205_.IQ_gate
+Replacing equiv.$flatten\_2206_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2206_.D_gate, Q=\_2206_.IQ_gate
+Replacing equiv.$flatten\_2207_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2207_.D_gate, Q=\_2207_.IQ_gate
+Replacing equiv.$flatten\_2208_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2208_.D_gate, Q=\_2208_.IQ_gate
+Replacing equiv.$flatten\_2209_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2209_.D_gate, Q=\_2209_.IQ_gate
+Replacing equiv.$flatten\_2210_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2210_.D_gate, Q=\_2210_.IQ_gate
+Replacing equiv.$flatten\_2211_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2211_.D_gate, Q=\_2211_.IQ_gate
+Replacing equiv.$flatten\_2212_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2212_.D_gate, Q=\_2212_.IQ_gate
+Replacing equiv.$flatten\_2213_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2213_.D_gate, Q=\_2213_.IQ_gate
+Replacing equiv.$flatten\_2214_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2214_.D_gate, Q=\_2214_.IQ_gate
+Replacing equiv.$flatten\_2215_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2215_.D_gate, Q=\_2215_.IQ_gate
+Replacing equiv.$flatten\_2216_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2216_.D_gate, Q=\_2216_.IQ_gate
+Replacing equiv.$flatten\_2217_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2217_.D_gate, Q=\_2217_.IQ_gate
+Replacing equiv.$flatten\_2218_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2218_.D_gate, Q=\_2218_.IQ_gate
+Replacing equiv.$flatten\_2219_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2219_.D_gate, Q=\_2219_.IQ_gate
+Replacing equiv.$flatten\_2220_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2220_.D_gate, Q=\_2220_.IQ_gate
+Replacing equiv.$flatten\_2221_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2221_.D_gate, Q=\_2221_.IQ_gate
+Replacing equiv.$flatten\_2222_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2222_.D_gate, Q=\_2222_.IQ_gate
+Replacing equiv.$flatten\_2223_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2223_.D_gate, Q=\_2223_.IQ_gate
+Replacing equiv.$flatten\_2224_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2224_.D_gate, Q=\_2224_.IQ_gate
+Replacing equiv.$flatten\_2225_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2225_.D_gate, Q=\_2225_.IQ_gate
+Replacing equiv.$flatten\_2226_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2226_.D_gate, Q=\_2226_.IQ_gate
+Replacing equiv.$flatten\_2227_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2227_.D_gate, Q=\_2227_.IQ_gate
+Replacing equiv.$flatten\_2228_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2228_.D_gate, Q=\_2228_.IQ_gate
+Replacing equiv.$flatten\_2229_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2229_.D_gate, Q=\_2229_.IQ_gate
+Replacing equiv.$flatten\_2230_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2230_.D_gate, Q=\_2230_.IQ_gate
+Replacing equiv.$flatten\_2231_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2231_.D_gate, Q=\_2231_.IQ_gate
+Replacing equiv.$flatten\_2232_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2232_.D_gate, Q=\_2232_.IQ_gate
+Replacing equiv.$flatten\_2233_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2233_.D_gate, Q=\_2233_.IQ_gate
+Replacing equiv.$flatten\_2234_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2234_.D_gate, Q=\_2234_.IQ_gate
+Replacing equiv.$flatten\_2235_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2235_.D_gate, Q=\_2235_.IQ_gate
+Replacing equiv.$flatten\_2236_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2236_.D_gate, Q=\_2236_.IQ_gate
+Replacing equiv.$flatten\_2237_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2237_.D_gate, Q=\_2237_.IQ_gate
+Replacing equiv.$flatten\_2238_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2238_.D_gate, Q=\_2238_.IQ_gate
+Replacing equiv.$flatten\_2239_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2239_.D_gate, Q=\_2239_.IQ_gate
+Replacing equiv.$flatten\_2240_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2240_.D_gate, Q=\_2240_.IQ_gate
+Replacing equiv.$flatten\_2241_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2241_.D_gate, Q=\_2241_.IQ_gate
+Replacing equiv.$flatten\_2242_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2242_.D_gate, Q=\_2242_.IQ_gate
+Replacing equiv.$flatten\_2243_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2243_.D_gate, Q=\_2243_.IQ_gate
+Replacing equiv.$flatten\_2244_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2244_.D_gate, Q=\_2244_.IQ_gate
+Replacing equiv.$flatten\_2245_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2245_.D_gate, Q=\_2245_.IQ_gate
+Replacing equiv.$flatten\_2246_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2246_.D_gate, Q=\_2246_.IQ_gate
+Replacing equiv.$flatten\_2247_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2247_.D_gate, Q=\_2247_.IQ_gate
+Replacing equiv.$flatten\_2248_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2248_.D_gate, Q=\_2248_.IQ_gate
+Replacing equiv.$flatten\_2249_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2249_.D_gate, Q=\_2249_.IQ_gate
+Replacing equiv.$flatten\_2250_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2250_.D_gate, Q=\_2250_.IQ_gate
+Replacing equiv.$flatten\_2251_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2251_.D_gate, Q=\_2251_.IQ_gate
+Replacing equiv.$flatten\_2252_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2252_.D_gate, Q=\_2252_.IQ_gate
+Replacing equiv.$flatten\_2253_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2253_.D_gate, Q=\_2253_.IQ_gate
+Replacing equiv.$flatten\_2254_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2254_.D_gate, Q=\_2254_.IQ_gate
+Replacing equiv.$flatten\_2255_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2255_.D_gate, Q=\_2255_.IQ_gate
+Replacing equiv.$flatten\_2256_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2256_.D_gate, Q=\_2256_.IQ_gate
+Replacing equiv.$flatten\_2257_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2257_.D_gate, Q=\_2257_.IQ_gate
+Replacing equiv.$flatten\_2258_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2258_.D_gate, Q=\_2258_.IQ_gate
+Replacing equiv.$flatten\_2259_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2259_.D_gate, Q=\_2259_.IQ_gate
+Replacing equiv.$flatten\_2260_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2260_.D_gate, Q=\_2260_.IQ_gate
+Replacing equiv.$flatten\_2261_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2261_.D_gate, Q=\_2261_.IQ_gate
+Replacing equiv.$flatten\_2262_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2262_.D_gate, Q=\_2262_.IQ_gate
+Replacing equiv.$flatten\_2263_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2263_.D_gate, Q=\_2263_.IQ_gate
+Replacing equiv.$flatten\_2264_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2264_.D_gate, Q=\_2264_.IQ_gate
+Replacing equiv.$flatten\_2265_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2265_.D_gate, Q=\_2265_.IQ_gate
+Replacing equiv.$flatten\_2266_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2266_.D_gate, Q=\_2266_.IQ_gate
+Replacing equiv.$flatten\_2267_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2267_.D_gate, Q=\_2267_.IQ_gate
+Replacing equiv.$flatten\_2268_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2268_.D_gate, Q=\_2268_.IQ_gate
+Replacing equiv.$flatten\_2269_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2269_.D_gate, Q=\_2269_.IQ_gate
+Replacing equiv.$flatten\_2270_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2270_.D_gate, Q=\_2270_.IQ_gate
+Replacing equiv.$flatten\_2271_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2271_.D_gate, Q=\_2271_.IQ_gate
+Replacing equiv.$flatten\_2272_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2272_.D_gate, Q=\_2272_.IQ_gate
+Replacing equiv.$flatten\_2273_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2273_.D_gate, Q=\_2273_.IQ_gate
+Replacing equiv.$flatten\_2274_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2274_.D_gate, Q=\_2274_.IQ_gate
+Replacing equiv.$flatten\_2275_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2275_.D_gate, Q=\_2275_.IQ_gate
+Replacing equiv.$flatten\_2276_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2276_.D_gate, Q=\_2276_.IQ_gate
+Replacing equiv.$flatten\_2277_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2277_.D_gate, Q=\_2277_.IQ_gate
+Replacing equiv.$flatten\_2278_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2278_.D_gate, Q=\_2278_.IQ_gate
+Replacing equiv.$flatten\_2279_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2279_.D_gate, Q=\_2279_.IQ_gate
+Replacing equiv.$flatten\_2280_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2280_.D_gate, Q=\_2280_.IQ_gate
+Replacing equiv.$flatten\_2281_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2281_.D_gate, Q=\_2281_.IQ_gate
+Replacing equiv.$flatten\_2282_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2282_.D_gate, Q=\_2282_.IQ_gate
+Replacing equiv.$flatten\_2283_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2283_.D_gate, Q=\_2283_.IQ_gate
+Replacing equiv.$flatten\_2284_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2284_.D_gate, Q=\_2284_.IQ_gate
+Replacing equiv.$flatten\_2285_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2285_.D_gate, Q=\_2285_.IQ_gate
+Replacing equiv.$flatten\_2286_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2286_.D_gate, Q=\_2286_.IQ_gate
+Replacing equiv.$flatten\_2287_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2287_.D_gate, Q=\_2287_.IQ_gate
+Replacing equiv.$flatten\_2288_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2288_.D_gate, Q=\_2288_.IQ_gate
+Replacing equiv.$flatten\_2289_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2289_.D_gate, Q=\_2289_.IQ_gate
+Replacing equiv.$flatten\_2290_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2290_.D_gate, Q=\_2290_.IQ_gate
+Replacing equiv.$flatten\_2291_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2291_.D_gate, Q=\_2291_.IQ_gate
+Replacing equiv.$flatten\_2292_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2292_.D_gate, Q=\_2292_.IQ_gate
+Replacing equiv.$flatten\_2293_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2293_.D_gate, Q=\_2293_.IQ_gate
+Replacing equiv.$flatten\_2294_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2294_.D_gate, Q=\_2294_.IQ_gate
+Replacing equiv.$flatten\_2295_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2295_.D_gate, Q=\_2295_.IQ_gate
+Replacing equiv.$flatten\_2296_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2296_.D_gate, Q=\_2296_.IQ_gate
+Replacing equiv.$flatten\_2297_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2297_.D_gate, Q=\_2297_.IQ_gate
+Replacing equiv.$flatten\_2298_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2298_.D_gate, Q=\_2298_.IQ_gate
+Replacing equiv.$flatten\_2299_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2299_.D_gate, Q=\_2299_.IQ_gate
+Replacing equiv.$flatten\_2300_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2300_.D_gate, Q=\_2300_.IQ_gate
+Replacing equiv.$flatten\_2301_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2301_.D_gate, Q=\_2301_.IQ_gate
+Replacing equiv.$flatten\_2302_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2302_.D_gate, Q=\_2302_.IQ_gate
+Replacing equiv.$flatten\_2303_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2303_.D_gate, Q=\_2303_.IQ_gate
+Replacing equiv.$flatten\_2304_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2304_.D_gate, Q=\_2304_.IQ_gate
+Replacing equiv.$flatten\_2305_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2305_.D_gate, Q=\_2305_.IQ_gate
+Replacing equiv.$flatten\_2306_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2306_.D_gate, Q=\_2306_.IQ_gate
+Replacing equiv.$flatten\_2307_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2307_.D_gate, Q=\_2307_.IQ_gate
+Replacing equiv.$flatten\_2308_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2308_.D_gate, Q=\_2308_.IQ_gate
+Replacing equiv.$flatten\_2309_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2309_.D_gate, Q=\_2309_.IQ_gate
+Replacing equiv.$flatten\_2310_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2310_.D_gate, Q=\_2310_.IQ_gate
+Replacing equiv.$flatten\_2311_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2311_.D_gate, Q=\_2311_.IQ_gate
+Replacing equiv.$flatten\_2312_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2312_.D_gate, Q=\_2312_.IQ_gate
+Replacing equiv.$flatten\_2313_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2313_.D_gate, Q=\_2313_.IQ_gate
+Replacing equiv.$flatten\_2314_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2314_.D_gate, Q=\_2314_.IQ_gate
+Replacing equiv.$flatten\_2315_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2315_.D_gate, Q=\_2315_.IQ_gate
+Replacing equiv.$flatten\_2316_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2316_.D_gate, Q=\_2316_.IQ_gate
+Replacing equiv.$flatten\_2317_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2317_.D_gate, Q=\_2317_.IQ_gate
+Replacing equiv.$flatten\_2318_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2318_.D_gate, Q=\_2318_.IQ_gate
+Replacing equiv.$flatten\_2319_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2319_.D_gate, Q=\_2319_.IQ_gate
+Replacing equiv.$flatten\_2320_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2320_.D_gate, Q=\_2320_.IQ_gate
+Replacing equiv.$flatten\_2321_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2321_.D_gate, Q=\_2321_.IQ_gate
+Replacing equiv.$flatten\_2322_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2322_.D_gate, Q=\_2322_.IQ_gate
+Replacing equiv.$flatten\_2323_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2323_.D_gate, Q=\_2323_.IQ_gate
+Replacing equiv.$flatten\_2324_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2324_.D_gate, Q=\_2324_.IQ_gate
+Replacing equiv.$flatten\_2325_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2325_.D_gate, Q=\_2325_.IQ_gate
+Replacing equiv.$flatten\_2326_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2326_.D_gate, Q=\_2326_.IQ_gate
+Replacing equiv.$flatten\_2327_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2327_.D_gate, Q=\_2327_.IQ_gate
+Replacing equiv.$flatten\_2328_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2328_.D_gate, Q=\_2328_.IQ_gate
+Replacing equiv.$flatten\_2329_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2329_.D_gate, Q=\_2329_.IQ_gate
+Replacing equiv.$flatten\_2330_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2330_.D_gate, Q=\_2330_.IQ_gate
+Replacing equiv.$flatten\_2331_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2331_.D_gate, Q=\_2331_.IQ_gate
+Replacing equiv.$flatten\_2332_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2332_.D_gate, Q=\_2332_.IQ_gate
+Replacing equiv.$flatten\_2333_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2333_.D_gate, Q=\_2333_.IQ_gate
+Replacing equiv.$flatten\_2334_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2334_.D_gate, Q=\_2334_.IQ_gate
+Replacing equiv.$flatten\_2335_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2335_.D_gate, Q=\_2335_.IQ_gate
+Replacing equiv.$flatten\_2336_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2336_.D_gate, Q=\_2336_.IQ_gate
+Replacing equiv.$flatten\_2337_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2337_.D_gate, Q=\_2337_.IQ_gate
+Replacing equiv.$flatten\_2338_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2338_.D_gate, Q=\_2338_.IQ_gate
+Replacing equiv.$flatten\_2339_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2339_.D_gate, Q=\_2339_.IQ_gate
+Replacing equiv.$flatten\_2340_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2340_.D_gate, Q=\_2340_.IQ_gate
+Replacing equiv.$flatten\_2341_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2341_.D_gate, Q=\_2341_.IQ_gate
+Replacing equiv.$flatten\_2342_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2342_.D_gate, Q=\_2342_.IQ_gate
+Replacing equiv.$flatten\_2343_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2343_.D_gate, Q=\_2343_.IQ_gate
+Replacing equiv.$flatten\_2344_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2344_.D_gate, Q=\_2344_.IQ_gate
+Replacing equiv.$flatten\_2345_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2345_.D_gate, Q=\_2345_.IQ_gate
+Replacing equiv.$flatten\_2346_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2346_.D_gate, Q=\_2346_.IQ_gate
+Replacing equiv.$flatten\_2347_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2347_.D_gate, Q=\_2347_.IQ_gate
+Replacing equiv.$flatten\_2348_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2348_.D_gate, Q=\_2348_.IQ_gate
+Replacing equiv.$flatten\_2349_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2349_.D_gate, Q=\_2349_.IQ_gate
+Replacing equiv.$flatten\_2350_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2350_.D_gate, Q=\_2350_.IQ_gate
+Replacing equiv.$flatten\_2351_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2351_.D_gate, Q=\_2351_.IQ_gate
+Replacing equiv.$flatten\_2352_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2352_.D_gate, Q=\_2352_.IQ_gate
+Replacing equiv.$flatten\_2353_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2353_.D_gate, Q=\_2353_.IQ_gate
+Replacing equiv.$flatten\_2354_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2354_.D_gate, Q=\_2354_.IQ_gate
+Replacing equiv.$flatten\_2355_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2355_.D_gate, Q=\_2355_.IQ_gate
+Replacing equiv.$flatten\_2356_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2356_.D_gate, Q=\_2356_.IQ_gate
+Replacing equiv.$flatten\_2357_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2357_.D_gate, Q=\_2357_.IQ_gate
+Replacing equiv.$flatten\_2358_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2358_.D_gate, Q=\_2358_.IQ_gate
+Replacing equiv.$flatten\_2359_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2359_.D_gate, Q=\_2359_.IQ_gate
+Replacing equiv.$flatten\_2360_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2360_.D_gate, Q=\_2360_.IQ_gate
+Replacing equiv.$flatten\_2361_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2361_.D_gate, Q=\_2361_.IQ_gate
+Replacing equiv.$flatten\_2362_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2362_.D_gate, Q=\_2362_.IQ_gate
+Replacing equiv.$flatten\_2363_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2363_.D_gate, Q=\_2363_.IQ_gate
+Replacing equiv.$flatten\_2364_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2364_.D_gate, Q=\_2364_.IQ_gate
+Replacing equiv.$flatten\_2365_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2365_.D_gate, Q=\_2365_.IQ_gate
+Replacing equiv.$flatten\_2366_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2366_.D_gate, Q=\_2366_.IQ_gate
+Replacing equiv.$flatten\_2367_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2367_.D_gate, Q=\_2367_.IQ_gate
+Replacing equiv.$flatten\_2368_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2368_.D_gate, Q=\_2368_.IQ_gate
+Replacing equiv.$flatten\_2369_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2369_.D_gate, Q=\_2369_.IQ_gate
+Replacing equiv.$flatten\_2370_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2370_.D_gate, Q=\_2370_.IQ_gate
+Replacing equiv.$flatten\_2371_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2371_.D_gate, Q=\_2371_.IQ_gate
+Replacing equiv.$flatten\_2372_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2372_.D_gate, Q=\_2372_.IQ_gate
+Replacing equiv.$flatten\_2373_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2373_.D_gate, Q=\_2373_.IQ_gate
+Replacing equiv.$flatten\_2374_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2374_.D_gate, Q=\_2374_.IQ_gate
+Replacing equiv.$flatten\_2375_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2375_.D_gate, Q=\_2375_.IQ_gate
+Replacing equiv.$flatten\_2376_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2376_.D_gate, Q=\_2376_.IQ_gate
+Replacing equiv.$flatten\_2377_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2377_.D_gate, Q=\_2377_.IQ_gate
+Replacing equiv.$flatten\_2378_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2378_.D_gate, Q=\_2378_.IQ_gate
+Replacing equiv.$flatten\_2379_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2379_.D_gate, Q=\_2379_.IQ_gate
+Replacing equiv.$flatten\_2380_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2380_.D_gate, Q=\_2380_.IQ_gate
+Replacing equiv.$flatten\_2381_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2381_.D_gate, Q=\_2381_.IQ_gate
+Replacing equiv.$flatten\_2382_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2382_.D_gate, Q=\_2382_.IQ_gate
+Replacing equiv.$flatten\_2383_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2383_.D_gate, Q=\_2383_.IQ_gate
+Replacing equiv.$flatten\_2384_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2384_.D_gate, Q=\_2384_.IQ_gate
+Replacing equiv.$flatten\_2385_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2385_.D_gate, Q=\_2385_.IQ_gate
+Replacing equiv.$flatten\_2386_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2386_.D_gate, Q=\_2386_.IQ_gate
+Replacing equiv.$flatten\_2387_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2387_.D_gate, Q=\_2387_.IQ_gate
+Replacing equiv.$flatten\_2388_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2388_.D_gate, Q=\_2388_.IQ_gate
+Replacing equiv.$flatten\_2389_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2389_.D_gate, Q=\_2389_.IQ_gate
+Replacing equiv.$flatten\_2390_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2390_.D_gate, Q=\_2390_.IQ_gate
+Replacing equiv.$flatten\_2391_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2391_.D_gate, Q=\_2391_.IQ_gate
+Replacing equiv.$flatten\_2392_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2392_.D_gate, Q=\_2392_.IQ_gate
+Replacing equiv.$flatten\_2393_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2393_.D_gate, Q=\_2393_.IQ_gate
+Replacing equiv.$flatten\_2394_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2394_.D_gate, Q=\_2394_.IQ_gate
+Replacing equiv.$flatten\_2395_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2395_.D_gate, Q=\_2395_.IQ_gate
+Replacing equiv.$flatten\_2396_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2396_.D_gate, Q=\_2396_.IQ_gate
+Replacing equiv.$flatten\_2397_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2397_.D_gate, Q=\_2397_.IQ_gate
+Replacing equiv.$flatten\_2398_.$procdff$488_gate ($adff): ARST=\rst_ni_gate, D=\_2398_.D_gate, Q=\_2398_.IQ_gate
+Replacing equiv.$procdff$268_gold ($adff): ARST=\rst_ni_gold, D=\state_d, Q=\state_q_gold
+Replacing equiv.$procdff$269_gold ($adff): ARST=\rst_ni_gold, D=$0\key_q[255:0]_gold, Q=\key_q_gold
+Replacing equiv.$procdff$270_gold ($adff): ARST=\rst_ni_gold, D=$0\fail_cnt_q[1:0]_gold, Q=\fail_cnt_q_gold
+
+14. Executing EQUIV_SIMPLE pass.
+Found 537 unproven $equiv cells (10 groups) in equiv:
+ Grouping SAT models for \key_o:
+  Trying to prove $equiv for \key_o [0]: failed.
+  Trying to prove $equiv for \key_o [1]: failed.
+  Trying to prove $equiv for \key_o [2]: failed.
+  Trying to prove $equiv for \key_o [3]: failed.
+  Trying to prove $equiv for \key_o [4]: failed.
+  Trying to prove $equiv for \key_o [5]: failed.
+  Trying to prove $equiv for \key_o [6]: failed.
+  Trying to prove $equiv for \key_o [7]: failed.
+  Trying to prove $equiv for \key_o [8]: failed.
+  Trying to prove $equiv for \key_o [9]: failed.
+  Trying to prove $equiv for \key_o [10]: failed.
+  Trying to prove $equiv for \key_o [11]: failed.
+  Trying to prove $equiv for \key_o [12]: failed.
+  Trying to prove $equiv for \key_o [13]: failed.
+  Trying to prove $equiv for \key_o [14]: failed.
+  Trying to prove $equiv for \key_o [15]: failed.
+  Trying to prove $equiv for \key_o [16]: failed.
+  Trying to prove $equiv for \key_o [17]: failed.
+  Trying to prove $equiv for \key_o [18]: failed.
+  Trying to prove $equiv for \key_o [19]: failed.
+  Trying to prove $equiv for \key_o [20]: failed.
+  Trying to prove $equiv for \key_o [21]: failed.
+  Trying to prove $equiv for \key_o [22]: failed.
+  Trying to prove $equiv for \key_o [23]: failed.
+  Trying to prove $equiv for \key_o [24]: failed.
+  Trying to prove $equiv for \key_o [25]: failed.
+  Trying to prove $equiv for \key_o [26]: failed.
+  Trying to prove $equiv for \key_o [27]: failed.
+  Trying to prove $equiv for \key_o [28]: failed.
+  Trying to prove $equiv for \key_o [29]: failed.
+  Trying to prove $equiv for \key_o [30]: failed.
+  Trying to prove $equiv for \key_o [31]: failed.
+  Trying to prove $equiv for \key_o [32]: failed.
+  Trying to prove $equiv for \key_o [33]: failed.
+  Trying to prove $equiv for \key_o [34]: failed.
+  Trying to prove $equiv for \key_o [35]: failed.
+  Trying to prove $equiv for \key_o [36]: failed.
+  Trying to prove $equiv for \key_o [37]: failed.
+  Trying to prove $equiv for \key_o [38]: failed.
+  Trying to prove $equiv for \key_o [39]: failed.
+  Trying to prove $equiv for \key_o [40]: failed.
+  Trying to prove $equiv for \key_o [41]: failed.
+  Trying to prove $equiv for \key_o [42]: failed.
+  Trying to prove $equiv for \key_o [43]: failed.
+  Trying to prove $equiv for \key_o [44]: failed.
+  Trying to prove $equiv for \key_o [45]: failed.
+  Trying to prove $equiv for \key_o [46]: failed.
+  Trying to prove $equiv for \key_o [47]: failed.
+  Trying to prove $equiv for \key_o [48]: failed.
+  Trying to prove $equiv for \key_o [49]: failed.
+  Trying to prove $equiv for \key_o [50]: failed.
+  Trying to prove $equiv for \key_o [51]: failed.
+  Trying to prove $equiv for \key_o [52]: failed.
+  Trying to prove $equiv for \key_o [53]: failed.
+  Trying to prove $equiv for \key_o [54]: failed.
+  Trying to prove $equiv for \key_o [55]: failed.
+  Trying to prove $equiv for \key_o [56]: failed.
+  Trying to prove $equiv for \key_o [57]: failed.
+  Trying to prove $equiv for \key_o [58]: failed.
+  Trying to prove $equiv for \key_o [59]: failed.
+  Trying to prove $equiv for \key_o [60]: failed.
+  Trying to prove $equiv for \key_o [61]: failed.
+  Trying to prove $equiv for \key_o [62]: failed.
+  Trying to prove $equiv for \key_o [63]: failed.
+  Trying to prove $equiv for \key_o [64]: failed.
+  Trying to prove $equiv for \key_o [65]: failed.
+  Trying to prove $equiv for \key_o [66]: failed.
+  Trying to prove $equiv for \key_o [67]: failed.
+  Trying to prove $equiv for \key_o [68]: failed.
+  Trying to prove $equiv for \key_o [69]: failed.
+  Trying to prove $equiv for \key_o [70]: failed.
+  Trying to prove $equiv for \key_o [71]: failed.
+  Trying to prove $equiv for \key_o [72]: failed.
+  Trying to prove $equiv for \key_o [73]: failed.
+  Trying to prove $equiv for \key_o [74]: failed.
+  Trying to prove $equiv for \key_o [75]: failed.
+  Trying to prove $equiv for \key_o [76]: failed.
+  Trying to prove $equiv for \key_o [77]: failed.
+  Trying to prove $equiv for \key_o [78]: failed.
+  Trying to prove $equiv for \key_o [79]: failed.
+  Trying to prove $equiv for \key_o [80]: failed.
+  Trying to prove $equiv for \key_o [81]: failed.
+  Trying to prove $equiv for \key_o [82]: failed.
+  Trying to prove $equiv for \key_o [83]: failed.
+  Trying to prove $equiv for \key_o [84]: failed.
+  Trying to prove $equiv for \key_o [85]: failed.
+  Trying to prove $equiv for \key_o [86]: failed.
+  Trying to prove $equiv for \key_o [87]: failed.
+  Trying to prove $equiv for \key_o [88]: failed.
+  Trying to prove $equiv for \key_o [89]: failed.
+  Trying to prove $equiv for \key_o [90]: failed.
+  Trying to prove $equiv for \key_o [91]: failed.
+  Trying to prove $equiv for \key_o [92]: failed.
+  Trying to prove $equiv for \key_o [93]: failed.
+  Trying to prove $equiv for \key_o [94]: failed.
+  Trying to prove $equiv for \key_o [95]: failed.
+  Trying to prove $equiv for \key_o [96]: failed.
+  Trying to prove $equiv for \key_o [97]: failed.
+  Trying to prove $equiv for \key_o [98]: failed.
+  Trying to prove $equiv for \key_o [99]: failed.
+  Trying to prove $equiv for \key_o [100]: failed.
+  Trying to prove $equiv for \key_o [101]: failed.
+  Trying to prove $equiv for \key_o [102]: failed.
+  Trying to prove $equiv for \key_o [103]: failed.
+  Trying to prove $equiv for \key_o [104]: failed.
+  Trying to prove $equiv for \key_o [105]: failed.
+  Trying to prove $equiv for \key_o [106]: failed.
+  Trying to prove $equiv for \key_o [107]: failed.
+  Trying to prove $equiv for \key_o [108]: failed.
+  Trying to prove $equiv for \key_o [109]: failed.
+  Trying to prove $equiv for \key_o [110]: failed.
+  Trying to prove $equiv for \key_o [111]: failed.
+  Trying to prove $equiv for \key_o [112]: failed.
+  Trying to prove $equiv for \key_o [113]: failed.
+  Trying to prove $equiv for \key_o [114]: failed.
+  Trying to prove $equiv for \key_o [115]: failed.
+  Trying to prove $equiv for \key_o [116]: failed.
+  Trying to prove $equiv for \key_o [117]: failed.
+  Trying to prove $equiv for \key_o [118]: failed.
+  Trying to prove $equiv for \key_o [119]: failed.
+  Trying to prove $equiv for \key_o [120]: failed.
+  Trying to prove $equiv for \key_o [121]: failed.
+  Trying to prove $equiv for \key_o [122]: failed.
+  Trying to prove $equiv for \key_o [123]: failed.
+  Trying to prove $equiv for \key_o [124]: failed.
+  Trying to prove $equiv for \key_o [125]: failed.
+  Trying to prove $equiv for \key_o [126]: failed.
+  Trying to prove $equiv for \key_o [127]: failed.
+  Trying to prove $equiv for \key_o [128]: failed.
+  Trying to prove $equiv for \key_o [129]: failed.
+  Trying to prove $equiv for \key_o [130]: failed.
+  Trying to prove $equiv for \key_o [131]: failed.
+  Trying to prove $equiv for \key_o [132]: failed.
+  Trying to prove $equiv for \key_o [133]: failed.
+  Trying to prove $equiv for \key_o [134]: failed.
+  Trying to prove $equiv for \key_o [135]: failed.
+  Trying to prove $equiv for \key_o [136]: failed.
+  Trying to prove $equiv for \key_o [137]: failed.
+  Trying to prove $equiv for \key_o [138]: failed.
+  Trying to prove $equiv for \key_o [139]: failed.
+  Trying to prove $equiv for \key_o [140]: failed.
+  Trying to prove $equiv for \key_o [141]: failed.
+  Trying to prove $equiv for \key_o [142]: failed.
+  Trying to prove $equiv for \key_o [143]: failed.
+  Trying to prove $equiv for \key_o [144]: failed.
+  Trying to prove $equiv for \key_o [145]: failed.
+  Trying to prove $equiv for \key_o [146]: failed.
+  Trying to prove $equiv for \key_o [147]: failed.
+  Trying to prove $equiv for \key_o [148]: failed.
+  Trying to prove $equiv for \key_o [149]: failed.
+  Trying to prove $equiv for \key_o [150]: failed.
+  Trying to prove $equiv for \key_o [151]: failed.
+  Trying to prove $equiv for \key_o [152]: failed.
+  Trying to prove $equiv for \key_o [153]: failed.
+  Trying to prove $equiv for \key_o [154]: failed.
+  Trying to prove $equiv for \key_o [155]: failed.
+  Trying to prove $equiv for \key_o [156]: failed.
+  Trying to prove $equiv for \key_o [157]: failed.
+  Trying to prove $equiv for \key_o [158]: failed.
+  Trying to prove $equiv for \key_o [159]: failed.
+  Trying to prove $equiv for \key_o [160]: failed.
+  Trying to prove $equiv for \key_o [161]: failed.
+  Trying to prove $equiv for \key_o [162]: failed.
+  Trying to prove $equiv for \key_o [163]: failed.
+  Trying to prove $equiv for \key_o [164]: failed.
+  Trying to prove $equiv for \key_o [165]: failed.
+  Trying to prove $equiv for \key_o [166]: failed.
+  Trying to prove $equiv for \key_o [167]: failed.
+  Trying to prove $equiv for \key_o [168]: failed.
+  Trying to prove $equiv for \key_o [169]: failed.
+  Trying to prove $equiv for \key_o [170]: failed.
+  Trying to prove $equiv for \key_o [171]: failed.
+  Trying to prove $equiv for \key_o [172]: failed.
+  Trying to prove $equiv for \key_o [173]: failed.
+  Trying to prove $equiv for \key_o [174]: failed.
+  Trying to prove $equiv for \key_o [175]: failed.
+  Trying to prove $equiv for \key_o [176]: failed.
+  Trying to prove $equiv for \key_o [177]: failed.
+  Trying to prove $equiv for \key_o [178]: failed.
+  Trying to prove $equiv for \key_o [179]: failed.
+  Trying to prove $equiv for \key_o [180]: failed.
+  Trying to prove $equiv for \key_o [181]: failed.
+  Trying to prove $equiv for \key_o [182]: failed.
+  Trying to prove $equiv for \key_o [183]: failed.
+  Trying to prove $equiv for \key_o [184]: failed.
+  Trying to prove $equiv for \key_o [185]: failed.
+  Trying to prove $equiv for \key_o [186]: failed.
+  Trying to prove $equiv for \key_o [187]: failed.
+  Trying to prove $equiv for \key_o [188]: failed.
+  Trying to prove $equiv for \key_o [189]: failed.
+  Trying to prove $equiv for \key_o [190]: failed.
+  Trying to prove $equiv for \key_o [191]: failed.
+  Trying to prove $equiv for \key_o [192]: failed.
+  Trying to prove $equiv for \key_o [193]: failed.
+  Trying to prove $equiv for \key_o [194]: failed.
+  Trying to prove $equiv for \key_o [195]: failed.
+  Trying to prove $equiv for \key_o [196]: failed.
+  Trying to prove $equiv for \key_o [197]: failed.
+  Trying to prove $equiv for \key_o [198]: failed.
+  Trying to prove $equiv for \key_o [199]: failed.
+  Trying to prove $equiv for \key_o [200]: failed.
+  Trying to prove $equiv for \key_o [201]: failed.
+  Trying to prove $equiv for \key_o [202]: failed.
+  Trying to prove $equiv for \key_o [203]: failed.
+  Trying to prove $equiv for \key_o [204]: failed.
+  Trying to prove $equiv for \key_o [205]: failed.
+  Trying to prove $equiv for \key_o [206]: failed.
+  Trying to prove $equiv for \key_o [207]: failed.
+  Trying to prove $equiv for \key_o [208]: failed.
+  Trying to prove $equiv for \key_o [209]: failed.
+  Trying to prove $equiv for \key_o [210]: failed.
+  Trying to prove $equiv for \key_o [211]: failed.
+  Trying to prove $equiv for \key_o [212]: failed.
+  Trying to prove $equiv for \key_o [213]: failed.
+  Trying to prove $equiv for \key_o [214]: failed.
+  Trying to prove $equiv for \key_o [215]: failed.
+  Trying to prove $equiv for \key_o [216]: failed.
+  Trying to prove $equiv for \key_o [217]: failed.
+  Trying to prove $equiv for \key_o [218]: failed.
+  Trying to prove $equiv for \key_o [219]: failed.
+  Trying to prove $equiv for \key_o [220]: failed.
+  Trying to prove $equiv for \key_o [221]: failed.
+  Trying to prove $equiv for \key_o [222]: failed.
+  Trying to prove $equiv for \key_o [223]: failed.
+  Trying to prove $equiv for \key_o [224]: failed.
+  Trying to prove $equiv for \key_o [225]: failed.
+  Trying to prove $equiv for \key_o [226]: failed.
+  Trying to prove $equiv for \key_o [227]: failed.
+  Trying to prove $equiv for \key_o [228]: failed.
+  Trying to prove $equiv for \key_o [229]: failed.
+  Trying to prove $equiv for \key_o [230]: failed.
+  Trying to prove $equiv for \key_o [231]: failed.
+  Trying to prove $equiv for \key_o [232]: failed.
+  Trying to prove $equiv for \key_o [233]: failed.
+  Trying to prove $equiv for \key_o [234]: failed.
+  Trying to prove $equiv for \key_o [235]: failed.
+  Trying to prove $equiv for \key_o [236]: failed.
+  Trying to prove $equiv for \key_o [237]: failed.
+  Trying to prove $equiv for \key_o [238]: failed.
+  Trying to prove $equiv for \key_o [239]: failed.
+  Trying to prove $equiv for \key_o [240]: failed.
+  Trying to prove $equiv for \key_o [241]: failed.
+  Trying to prove $equiv for \key_o [242]: failed.
+  Trying to prove $equiv for \key_o [243]: failed.
+  Trying to prove $equiv for \key_o [244]: failed.
+  Trying to prove $equiv for \key_o [245]: failed.
+  Trying to prove $equiv for \key_o [246]: failed.
+  Trying to prove $equiv for \key_o [247]: failed.
+  Trying to prove $equiv for \key_o [248]: failed.
+  Trying to prove $equiv for \key_o [249]: failed.
+  Trying to prove $equiv for \key_o [250]: failed.
+  Trying to prove $equiv for \key_o [251]: failed.
+  Trying to prove $equiv for \key_o [252]: failed.
+  Trying to prove $equiv for \key_o [253]: failed.
+  Trying to prove $equiv for \key_o [254]: failed.
+  Trying to prove $equiv for \key_o [255]: failed.
+ Grouping SAT models for \key_valid_o:
+  Trying to prove $equiv for \key_valid_o [0]: failed.
+  Trying to prove $equiv for \key_valid_o [1]: success!
+  Trying to prove $equiv for \key_valid_o [2]: success!
+  Trying to prove $equiv for \key_valid_o [3]: failed.
+ Grouping SAT models for \dbg_en_o:
+  Trying to prove $equiv for \dbg_en_o [0]: failed.
+  Trying to prove $equiv for \dbg_en_o [1]: success!
+  Trying to prove $equiv for \dbg_en_o [2]: success!
+  Trying to prove $equiv for \dbg_en_o [3]: failed.
+  Trying to prove $equiv for \fatal_alert_o: failed.
+ Grouping SAT models for \state_q:
+  Trying to prove $equiv for \state_q [0]: failed.
+  Trying to prove $equiv for \state_q [1]: failed.
+  Trying to prove $equiv for \state_q [2]: failed.
+  Trying to prove $equiv for \state_q [3]: failed.
+  Trying to prove $equiv for \state_q [4]: failed.
+  Trying to prove $equiv for \state_q [5]: failed.
+ Grouping SAT models for \state_d:
+  Trying to prove $equiv for \state_d [0]: failed.
+  Trying to prove $equiv for \state_d [1]: failed.
+  Trying to prove $equiv for \state_d [2]: failed.
+  Trying to prove $equiv for \state_d [3]: failed.
+  Trying to prove $equiv for \state_d [4]: failed.
+  Trying to prove $equiv for \state_d [5]: failed.
+ Grouping SAT models for \key_q:
+  Trying to prove $equiv for \key_q [0]: failed.
+  Trying to prove $equiv for \key_q [1]: failed.
+  Trying to prove $equiv for \key_q [2]: failed.
+  Trying to prove $equiv for \key_q [3]: failed.
+  Trying to prove $equiv for \key_q [4]: failed.
+  Trying to prove $equiv for \key_q [5]: failed.
+  Trying to prove $equiv for \key_q [6]: failed.
+  Trying to prove $equiv for \key_q [7]: failed.
+  Trying to prove $equiv for \key_q [8]: failed.
+  Trying to prove $equiv for \key_q [9]: failed.
+  Trying to prove $equiv for \key_q [10]: failed.
+  Trying to prove $equiv for \key_q [11]: failed.
+  Trying to prove $equiv for \key_q [12]: failed.
+  Trying to prove $equiv for \key_q [13]: failed.
+  Trying to prove $equiv for \key_q [14]: failed.
+  Trying to prove $equiv for \key_q [15]: failed.
+  Trying to prove $equiv for \key_q [16]: failed.
+  Trying to prove $equiv for \key_q [17]: failed.
+  Trying to prove $equiv for \key_q [18]: failed.
+  Trying to prove $equiv for \key_q [19]: failed.
+  Trying to prove $equiv for \key_q [20]: failed.
+  Trying to prove $equiv for \key_q [21]: failed.
+  Trying to prove $equiv for \key_q [22]: failed.
+  Trying to prove $equiv for \key_q [23]: failed.
+  Trying to prove $equiv for \key_q [24]: failed.
+  Trying to prove $equiv for \key_q [25]: failed.
+  Trying to prove $equiv for \key_q [26]: failed.
+  Trying to prove $equiv for \key_q [27]: failed.
+  Trying to prove $equiv for \key_q [28]: failed.
+  Trying to prove $equiv for \key_q [29]: failed.
+  Trying to prove $equiv for \key_q [30]: failed.
+  Trying to prove $equiv for \key_q [31]: failed.
+  Trying to prove $equiv for \key_q [32]: failed.
+  Trying to prove $equiv for \key_q [33]: failed.
+  Trying to prove $equiv for \key_q [34]: failed.
+  Trying to prove $equiv for \key_q [35]: failed.
+  Trying to prove $equiv for \key_q [36]: failed.
+  Trying to prove $equiv for \key_q [37]: failed.
+  Trying to prove $equiv for \key_q [38]: failed.
+  Trying to prove $equiv for \key_q [39]: failed.
+  Trying to prove $equiv for \key_q [40]: failed.
+  Trying to prove $equiv for \key_q [41]: failed.
+  Trying to prove $equiv for \key_q [42]: failed.
+  Trying to prove $equiv for \key_q [43]: failed.
+  Trying to prove $equiv for \key_q [44]: failed.
+  Trying to prove $equiv for \key_q [45]: failed.
+  Trying to prove $equiv for \key_q [46]: failed.
+  Trying to prove $equiv for \key_q [47]: failed.
+  Trying to prove $equiv for \key_q [48]: failed.
+  Trying to prove $equiv for \key_q [49]: failed.
+  Trying to prove $equiv for \key_q [50]: failed.
+  Trying to prove $equiv for \key_q [51]: failed.
+  Trying to prove $equiv for \key_q [52]: failed.
+  Trying to prove $equiv for \key_q [53]: failed.
+  Trying to prove $equiv for \key_q [54]: failed.
+  Trying to prove $equiv for \key_q [55]: failed.
+  Trying to prove $equiv for \key_q [56]: failed.
+  Trying to prove $equiv for \key_q [57]: failed.
+  Trying to prove $equiv for \key_q [58]: failed.
+  Trying to prove $equiv for \key_q [59]: failed.
+  Trying to prove $equiv for \key_q [60]: failed.
+  Trying to prove $equiv for \key_q [61]: failed.
+  Trying to prove $equiv for \key_q [62]: failed.
+  Trying to prove $equiv for \key_q [63]: failed.
+  Trying to prove $equiv for \key_q [64]: failed.
+  Trying to prove $equiv for \key_q [65]: failed.
+  Trying to prove $equiv for \key_q [66]: failed.
+  Trying to prove $equiv for \key_q [67]: failed.
+  Trying to prove $equiv for \key_q [68]: failed.
+  Trying to prove $equiv for \key_q [69]: failed.
+  Trying to prove $equiv for \key_q [70]: failed.
+  Trying to prove $equiv for \key_q [71]: failed.
+  Trying to prove $equiv for \key_q [72]: failed.
+  Trying to prove $equiv for \key_q [73]: failed.
+  Trying to prove $equiv for \key_q [74]: failed.
+  Trying to prove $equiv for \key_q [75]: failed.
+  Trying to prove $equiv for \key_q [76]: failed.
+  Trying to prove $equiv for \key_q [77]: failed.
+  Trying to prove $equiv for \key_q [78]: failed.
+  Trying to prove $equiv for \key_q [79]: failed.
+  Trying to prove $equiv for \key_q [80]: failed.
+  Trying to prove $equiv for \key_q [81]: failed.
+  Trying to prove $equiv for \key_q [82]: failed.
+  Trying to prove $equiv for \key_q [83]: failed.
+  Trying to prove $equiv for \key_q [84]: failed.
+  Trying to prove $equiv for \key_q [85]: failed.
+  Trying to prove $equiv for \key_q [86]: failed.
+  Trying to prove $equiv for \key_q [87]: failed.
+  Trying to prove $equiv for \key_q [88]: failed.
+  Trying to prove $equiv for \key_q [89]: failed.
+  Trying to prove $equiv for \key_q [90]: failed.
+  Trying to prove $equiv for \key_q [91]: failed.
+  Trying to prove $equiv for \key_q [92]: failed.
+  Trying to prove $equiv for \key_q [93]: failed.
+  Trying to prove $equiv for \key_q [94]: failed.
+  Trying to prove $equiv for \key_q [95]: failed.
+  Trying to prove $equiv for \key_q [96]: failed.
+  Trying to prove $equiv for \key_q [97]: failed.
+  Trying to prove $equiv for \key_q [98]: failed.
+  Trying to prove $equiv for \key_q [99]: failed.
+  Trying to prove $equiv for \key_q [100]: failed.
+  Trying to prove $equiv for \key_q [101]: failed.
+  Trying to prove $equiv for \key_q [102]: failed.
+  Trying to prove $equiv for \key_q [103]: failed.
+  Trying to prove $equiv for \key_q [104]: failed.
+  Trying to prove $equiv for \key_q [105]: failed.
+  Trying to prove $equiv for \key_q [106]: failed.
+  Trying to prove $equiv for \key_q [107]: failed.
+  Trying to prove $equiv for \key_q [108]: failed.
+  Trying to prove $equiv for \key_q [109]: failed.
+  Trying to prove $equiv for \key_q [110]: failed.
+  Trying to prove $equiv for \key_q [111]: failed.
+  Trying to prove $equiv for \key_q [112]: failed.
+  Trying to prove $equiv for \key_q [113]: failed.
+  Trying to prove $equiv for \key_q [114]: failed.
+  Trying to prove $equiv for \key_q [115]: failed.
+  Trying to prove $equiv for \key_q [116]: failed.
+  Trying to prove $equiv for \key_q [117]: failed.
+  Trying to prove $equiv for \key_q [118]: failed.
+  Trying to prove $equiv for \key_q [119]: failed.
+  Trying to prove $equiv for \key_q [120]: failed.
+  Trying to prove $equiv for \key_q [121]: failed.
+  Trying to prove $equiv for \key_q [122]: failed.
+  Trying to prove $equiv for \key_q [123]: failed.
+  Trying to prove $equiv for \key_q [124]: failed.
+  Trying to prove $equiv for \key_q [125]: failed.
+  Trying to prove $equiv for \key_q [126]: failed.
+  Trying to prove $equiv for \key_q [127]: failed.
+  Trying to prove $equiv for \key_q [128]: failed.
+  Trying to prove $equiv for \key_q [129]: failed.
+  Trying to prove $equiv for \key_q [130]: failed.
+  Trying to prove $equiv for \key_q [131]: failed.
+  Trying to prove $equiv for \key_q [132]: failed.
+  Trying to prove $equiv for \key_q [133]: failed.
+  Trying to prove $equiv for \key_q [134]: failed.
+  Trying to prove $equiv for \key_q [135]: failed.
+  Trying to prove $equiv for \key_q [136]: failed.
+  Trying to prove $equiv for \key_q [137]: failed.
+  Trying to prove $equiv for \key_q [138]: failed.
+  Trying to prove $equiv for \key_q [139]: failed.
+  Trying to prove $equiv for \key_q [140]: failed.
+  Trying to prove $equiv for \key_q [141]: failed.
+  Trying to prove $equiv for \key_q [142]: failed.
+  Trying to prove $equiv for \key_q [143]: failed.
+  Trying to prove $equiv for \key_q [144]: failed.
+  Trying to prove $equiv for \key_q [145]: failed.
+  Trying to prove $equiv for \key_q [146]: failed.
+  Trying to prove $equiv for \key_q [147]: failed.
+  Trying to prove $equiv for \key_q [148]: failed.
+  Trying to prove $equiv for \key_q [149]: failed.
+  Trying to prove $equiv for \key_q [150]: failed.
+  Trying to prove $equiv for \key_q [151]: failed.
+  Trying to prove $equiv for \key_q [152]: failed.
+  Trying to prove $equiv for \key_q [153]: failed.
+  Trying to prove $equiv for \key_q [154]: failed.
+  Trying to prove $equiv for \key_q [155]: failed.
+  Trying to prove $equiv for \key_q [156]: failed.
+  Trying to prove $equiv for \key_q [157]: failed.
+  Trying to prove $equiv for \key_q [158]: failed.
+  Trying to prove $equiv for \key_q [159]: failed.
+  Trying to prove $equiv for \key_q [160]: failed.
+  Trying to prove $equiv for \key_q [161]: failed.
+  Trying to prove $equiv for \key_q [162]: failed.
+  Trying to prove $equiv for \key_q [163]: failed.
+  Trying to prove $equiv for \key_q [164]: failed.
+  Trying to prove $equiv for \key_q [165]: failed.
+  Trying to prove $equiv for \key_q [166]: failed.
+  Trying to prove $equiv for \key_q [167]: failed.
+  Trying to prove $equiv for \key_q [168]: failed.
+  Trying to prove $equiv for \key_q [169]: failed.
+  Trying to prove $equiv for \key_q [170]: failed.
+  Trying to prove $equiv for \key_q [171]: failed.
+  Trying to prove $equiv for \key_q [172]: failed.
+  Trying to prove $equiv for \key_q [173]: failed.
+  Trying to prove $equiv for \key_q [174]: failed.
+  Trying to prove $equiv for \key_q [175]: failed.
+  Trying to prove $equiv for \key_q [176]: failed.
+  Trying to prove $equiv for \key_q [177]: failed.
+  Trying to prove $equiv for \key_q [178]: failed.
+  Trying to prove $equiv for \key_q [179]: failed.
+  Trying to prove $equiv for \key_q [180]: failed.
+  Trying to prove $equiv for \key_q [181]: failed.
+  Trying to prove $equiv for \key_q [182]: failed.
+  Trying to prove $equiv for \key_q [183]: failed.
+  Trying to prove $equiv for \key_q [184]: failed.
+  Trying to prove $equiv for \key_q [185]: failed.
+  Trying to prove $equiv for \key_q [186]: failed.
+  Trying to prove $equiv for \key_q [187]: failed.
+  Trying to prove $equiv for \key_q [188]: failed.
+  Trying to prove $equiv for \key_q [189]: failed.
+  Trying to prove $equiv for \key_q [190]: failed.
+  Trying to prove $equiv for \key_q [191]: failed.
+  Trying to prove $equiv for \key_q [192]: failed.
+  Trying to prove $equiv for \key_q [193]: failed.
+  Trying to prove $equiv for \key_q [194]: failed.
+  Trying to prove $equiv for \key_q [195]: failed.
+  Trying to prove $equiv for \key_q [196]: failed.
+  Trying to prove $equiv for \key_q [197]: failed.
+  Trying to prove $equiv for \key_q [198]: failed.
+  Trying to prove $equiv for \key_q [199]: failed.
+  Trying to prove $equiv for \key_q [200]: failed.
+  Trying to prove $equiv for \key_q [201]: failed.
+  Trying to prove $equiv for \key_q [202]: failed.
+  Trying to prove $equiv for \key_q [203]: failed.
+  Trying to prove $equiv for \key_q [204]: failed.
+  Trying to prove $equiv for \key_q [205]: failed.
+  Trying to prove $equiv for \key_q [206]: failed.
+  Trying to prove $equiv for \key_q [207]: failed.
+  Trying to prove $equiv for \key_q [208]: failed.
+  Trying to prove $equiv for \key_q [209]: failed.
+  Trying to prove $equiv for \key_q [210]: failed.
+  Trying to prove $equiv for \key_q [211]: failed.
+  Trying to prove $equiv for \key_q [212]: failed.
+  Trying to prove $equiv for \key_q [213]: failed.
+  Trying to prove $equiv for \key_q [214]: failed.
+  Trying to prove $equiv for \key_q [215]: failed.
+  Trying to prove $equiv for \key_q [216]: failed.
+  Trying to prove $equiv for \key_q [217]: failed.
+  Trying to prove $equiv for \key_q [218]: failed.
+  Trying to prove $equiv for \key_q [219]: failed.
+  Trying to prove $equiv for \key_q [220]: failed.
+  Trying to prove $equiv for \key_q [221]: failed.
+  Trying to prove $equiv for \key_q [222]: failed.
+  Trying to prove $equiv for \key_q [223]: failed.
+  Trying to prove $equiv for \key_q [224]: failed.
+  Trying to prove $equiv for \key_q [225]: failed.
+  Trying to prove $equiv for \key_q [226]: failed.
+  Trying to prove $equiv for \key_q [227]: failed.
+  Trying to prove $equiv for \key_q [228]: failed.
+  Trying to prove $equiv for \key_q [229]: failed.
+  Trying to prove $equiv for \key_q [230]: failed.
+  Trying to prove $equiv for \key_q [231]: failed.
+  Trying to prove $equiv for \key_q [232]: failed.
+  Trying to prove $equiv for \key_q [233]: failed.
+  Trying to prove $equiv for \key_q [234]: failed.
+  Trying to prove $equiv for \key_q [235]: failed.
+  Trying to prove $equiv for \key_q [236]: failed.
+  Trying to prove $equiv for \key_q [237]: failed.
+  Trying to prove $equiv for \key_q [238]: failed.
+  Trying to prove $equiv for \key_q [239]: failed.
+  Trying to prove $equiv for \key_q [240]: failed.
+  Trying to prove $equiv for \key_q [241]: failed.
+  Trying to prove $equiv for \key_q [242]: failed.
+  Trying to prove $equiv for \key_q [243]: failed.
+  Trying to prove $equiv for \key_q [244]: failed.
+  Trying to prove $equiv for \key_q [245]: failed.
+  Trying to prove $equiv for \key_q [246]: failed.
+  Trying to prove $equiv for \key_q [247]: failed.
+  Trying to prove $equiv for \key_q [248]: failed.
+  Trying to prove $equiv for \key_q [249]: failed.
+  Trying to prove $equiv for \key_q [250]: failed.
+  Trying to prove $equiv for \key_q [251]: failed.
+  Trying to prove $equiv for \key_q [252]: failed.
+  Trying to prove $equiv for \key_q [253]: failed.
+  Trying to prove $equiv for \key_q [254]: failed.
+  Trying to prove $equiv for \key_q [255]: failed.
+ Grouping SAT models for \fail_cnt_q:
+  Trying to prove $equiv for \fail_cnt_q [0]: failed.
+  Trying to prove $equiv for \fail_cnt_q [1]: failed.
+  Trying to prove $equiv for \key_live: success!
+  Trying to prove $equiv for \dbg_live: success!
+Proved 6 previously unproven $equiv cells.
+
+15. Executing EQUIV_INDUCT pass.
+Found 531 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (80953 clauses over 31607 variables)
+  Proving induction step 1. (170353 clauses over 65853 variables)
+  Proof for induction step holds. Entire workset of 531 cells proven!
+Proved 531 previously unproven $equiv cells.
+
+16. Executing EQUIV_STATUS pass.
+Found 537 $equiv cells in equiv:
+  Of those cells 537 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: c99d0e2717, CPU: user 2.66s system 0.04s, MEM: 103.24 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 50% 1x equiv_induct (1 sec), 20% 1x equiv_simple (0 sec), ...

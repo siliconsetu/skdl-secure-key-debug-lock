@@ -1,0 +1,8 @@
+bit 0: 101101 -> 101100 : LOCKOUT, key cleared
+bit 1: 101101 -> 101111 : LOCKOUT, key cleared
+bit 2: 101101 -> 101001 : LOCKOUT, key cleared
+bit 3: 101101 -> 100101 : LOCKOUT, key cleared
+bit 4: 101101 -> 111101 : LOCKOUT, key cleared
+bit 5: 101101 -> 001101 : LOCKOUT, key cleared
+SUMMARY state_w=6  single-bit flips from KEY_LIVE: 6/6 locked out, 0 left key visible, 0 opened debug
+<repo>/syn/gls/tb_netlist_faults.sv:78: $finish called at 960000 (1ps)

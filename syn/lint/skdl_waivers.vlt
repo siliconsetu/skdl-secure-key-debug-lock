@@ -1,0 +1,10 @@
+`verilator_config
+// Lint waivers for skdl_ctrl. Each waiver states why it is safe.
+
+// The package and module live in one file on purpose (single-file teaching block).
+lint_off -rule DECLFILENAME -file "*rtl/skdl.sv"
+
+// LC_SCRAP is documented in the package but never decoded: SCRAP, like any
+// unknown code, must fall through to "not known" -> LOCKOUT. Decoding it
+// explicitly would add nothing and could invite a special case.
+lint_off -rule UNUSEDPARAM -file "*rtl/skdl.sv" -match "*LC_SCRAP*"

@@ -21,6 +21,8 @@ This is the case-study code for the article **"Trust Starts in Silicon: A 30-Yea
 | `scripts/run_sim.sh` | Runs everything on Verilator and Icarus Verilog, plus the mutation check |
 | `scripts/mutate.py` | Makes three deliberately broken copies of the RTL to prove the assertions catch bugs |
 | `results/` | Logs and the showcase waveform (`skdl_showcase.vcd`) from the reference run |
+| `syn/` | Handoff kit: SDC (functional + test), lint waivers, DFT exclusions, synthesis/GLS/equivalence flow, STA script, reference sky130 netlist and reports |
+| `docs/HANDOFF.md` | RTL-to-GDS handoff report: results, findings, what's still to do |
 | `docs/figures/` | All article figures (JPEG) and the Python code that generates them |
 
 ## Run it
@@ -51,6 +53,24 @@ Mutation check: each broken RTL copy is caught by the intended assertion.
 | Glitch doesn't kill the key in the same cycle | `a_glitch_kills_key` |
 
 ![Verification results](docs/figures/15_verification_results.jpg)
+
+## Synthesis and handoff checks
+
+```bash
+bash syn/run_handoff_checks.sh     # needs yosys 0.33+, verilator, iverilog; downloads sky130 HD liberty
+```
+
+Lint, elaboration, synthesis to `sky130_fd_sc_hd` (100 MHz), gate-level simulation of the netlist with fault injection, RTL-vs-netlist equivalence, and netlist/SDC checks. Reference results: [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
+| Check | Result |
+|---|---|
+| Lint (Verilator `-Wall`) | Clean, 2 documented waivers |
+| sky130 HD mapping | 1,465 cells, 12,272 µm², 264 flops, all with async reset |
+| Gate-level sim of the sky130 netlist | 5,206 scenarios pass, 147/147 state faults lock out |
+| Equivalence RTL vs netlist | 537/537 points proven |
+| Static timing | Script provided (`syn/sta/run_sta.tcl`), run with OpenSTA |
+
+**Important:** default synthesis re-encodes the sparse state machine as one-hot. The netlist still passes functional tests, but single-bit faults no longer lock out (0/7, and one leaves the key visible with debug open). The flow disables FSM re-encoding for `state_q`; see Finding 1 in `docs/HANDOFF.md`.
 
 ## Design notes
 

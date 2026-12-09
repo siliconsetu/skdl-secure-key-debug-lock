@@ -1,0 +1,12 @@
+Lint (Verilator -Wall, 2 documented waivers): clean
+Elaboration + check -assert (undriven, multi-driven, loops): clean
+Default synthesis RE-ENCODED state_q to one-hot (sparse encoding lost)
+Protected synthesis: state_q left as written (6-bit sparse)
+GLS protected: RESULT: ALL TESTS PASSED | state_w=6  single-bit flips from KEY_LIVE: 6/6 locked out, 0 left key visible, 0 opened debug
+GLS default: RESULT: FAILURES DETECTED | state_w=7  single-bit flips from KEY_LIVE: 0/7 locked out, 6 left key visible, 1 opened debug
+sky130 mapping: clean (12271.769600 um^2 cell area)
+ABC delay estimate (no wires, no IO delays): 2550.0 ps
+GLS sky130: RESULT: ALL TESTS PASSED | state_w=6  single-bit flips from KEY_LIVE: 6/6 locked out, 0 left key visible, 0 opened debug
+LEC: Of those cells 537 are proven and 0 are unproven.
+Handoff checks: ALL HANDOFF CHECKS PASSED
+STA: skipped, OpenSTA/OpenROAD not installed (run: sta -exit syn/sta/run_sta.tcl)
