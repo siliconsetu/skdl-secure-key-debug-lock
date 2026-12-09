@@ -1,0 +1,8 @@
+build/
+obj_dir/
+*.vvp
+*.whl
+docs/figures/src/node_modules/
+docs/figures/src/_build/
+docs/figures/src/package-lock.json
+__pycache__/
