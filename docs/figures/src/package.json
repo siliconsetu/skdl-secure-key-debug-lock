@@ -1,0 +1,13 @@
+{
+  "name": "skdl-figures",
+  "version": "1.0.0",
+  "description": "Fonts for rendering the article figures",
+  "author": "SiliconSetu",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1"
+  },
+  "private": true
+}

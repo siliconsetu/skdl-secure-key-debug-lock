@@ -1,0 +1,4 @@
+PASS showcase: auth after 2 fails -> DBG_OPEN
+PASS showcase: glitch in KEY_LIVE ->  LOCKOUT
+PASS showcase: rollback fw3<min4  ->  LOCKOUT
+- tb_skdl.sv:289: Verilog $finish
